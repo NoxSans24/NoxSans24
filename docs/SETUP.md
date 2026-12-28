@@ -25,7 +25,15 @@ noxsans-pixel-profile/
     └── SETUP.md
 ```
 
-## 2. Regenerasi Aset Pixel Art SVG
+## 2. Regenerasi Aset Profil Modern Editorial (`assets/profile/`)
+
+`README.md` saat ini menggunakan aset SVG vektor halus palet **Premium Sapphire Blue** (`assets/profile/`). Jalankan dari root folder proyek:
+
+```powershell
+python generator/generate_editorial_profile.py
+```
+
+## 2B. Regenerasi Aset Pixel Art SVG (Arsip Opsional)
 
 Generator hanya memakai Python 3 standard library (tanpa dependensi `pip` tambahan).
 

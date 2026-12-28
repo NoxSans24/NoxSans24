@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="114" viewBox="0 0 860 114" fill="none" role="img" aria-label="Active Learning Tracks: Golang, Web Dev, DBMS, Backend">
+  <title>Active Learning Tracks: Golang, Web Dev, DBMS, Backend</title>
+  <defs>
+    <style>
+      .bar-glide { animation: barPulse 3.6s ease-in-out infinite; }
+      @keyframes barPulse {
+        0%, 100% { opacity: 0.55; width: 48px; }
+        50% { opacity: 1; width: 122px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bar-glide { animation: none; opacity: 0.9; width: 88px; }
+      }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="859" height="113" rx="12" fill="#101726" stroke="#1E2A42" stroke-width="1"/>
+  <rect x="24" y="0.5" width="60" height="1.5" rx="0.75" fill="#3B82F6"/>
+  
+  <text x="24" y="38" fill="#60A5FA" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.2">01</text>
+  <text x="24" y="62" fill="#F8FAFC" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="600">Golang</text>
+  <text x="24" y="81" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12">Services &amp; CLI tooling</text>
+  <rect x="24" y="94" width="167" height="2" rx="1" fill="#1E2A42"/>
+  <rect x="24" y="94" width="76" height="2" rx="1" fill="#3B82F6" class="bar-glide" style="animation-delay:0s"/>  <line x1="215" y1="22" x2="215" y2="92" stroke="#1E2A42" stroke-width="1"/>
+  <text x="239" y="38" fill="#60A5FA" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.2">02</text>
+  <text x="239" y="62" fill="#F8FAFC" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="600">Web Dev</text>
+  <text x="239" y="81" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12">Next.js · Laravel · Node</text>
+  <rect x="239" y="94" width="167" height="2" rx="1" fill="#1E2A42"/>
+  <rect x="239" y="94" width="76" height="2" rx="1" fill="#3B82F6" class="bar-glide" style="animation-delay:0.7s"/>  <line x1="430" y1="22" x2="430" y2="92" stroke="#1E2A42" stroke-width="1"/>
+  <text x="454" y="38" fill="#60A5FA" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.2">03</text>
+  <text x="454" y="62" fill="#F8FAFC" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="600">DBMS</text>
+  <text x="454" y="81" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12">MySQL · MongoDB</text>
+  <rect x="454" y="94" width="167" height="2" rx="1" fill="#1E2A42"/>
+  <rect x="454" y="94" width="76" height="2" rx="1" fill="#3B82F6" class="bar-glide" style="animation-delay:1.4s"/>  <line x1="645" y1="22" x2="645" y2="92" stroke="#1E2A42" stroke-width="1"/>
+  <text x="669" y="38" fill="#60A5FA" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.2">04</text>
+  <text x="669" y="62" fill="#F8FAFC" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="600">Backend</text>
+  <text x="669" y="81" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12">APIs &amp; Architecture</text>
+  <rect x="669" y="94" width="167" height="2" rx="1" fill="#1E2A42"/>
+  <rect x="669" y="94" width="76" height="2" rx="1" fill="#3B82F6" class="bar-glide" style="animation-delay:2.1s"/>
+</svg>

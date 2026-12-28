@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="88" viewBox="0 0 860 88" fill="none" role="img" aria-label="NOXSANS modern dark editorial wave footer">
+  <title>NOXSANS modern dark editorial wave footer</title>
+  <defs>
+    <clipPath id="footClip">
+      <rect x="0.5" y="0.5" width="859" height="87" rx="12"/>
+    </clipPath>
+    <linearGradient id="waveBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#172554" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="waveFront" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#172554" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#3B82F6" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#172554" stop-opacity="0.55"/>
+    </linearGradient>
+    <style>
+      .wave-slow { animation: waveDrift 14s ease-in-out infinite alternate; }
+      .wave-mid { animation: waveDriftR 10s ease-in-out infinite alternate; }
+      @keyframes waveDrift { from { transform: translateX(-28px); } to { transform: translateX(28px); } }
+      @keyframes waveDriftR { from { transform: translateX(22px); } to { transform: translateX(-22px); } }
+      @media (prefers-reduced-motion: reduce) {
+        .wave-slow, .wave-mid { animation: none; }
+      }
+    </style>
+  </defs>
+  <g clip-path="url(#footClip)">
+    <rect x="0.5" y="0.5" width="859" height="87" rx="12" fill="#090D16"/>
+    <path class="wave-slow" d="M-80,68 C110,44 260,82 460,60 C660,38 780,76 960,56 L960,104 L-80,104 Z" fill="url(#waveBack)"/>
+    <path class="wave-mid" d="M-80,74 C140,86 300,52 500,72 C700,90 800,56 960,72 L960,104 L-80,104 Z" fill="url(#waveFront)"/>
+    <text x="430" y="34" fill="#F8FAFC" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="700" text-anchor="middle" letter-spacing="3.5">NOXSANS</text>
+    <text x="430" y="54" fill="#93C5FD" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Engineering Intelligence, Building Possibilities.</text>
+  </g>
+  <rect x="0.5" y="0.5" width="859" height="87" rx="12" stroke="#1E2A42" stroke-width="1"/>
+</svg>

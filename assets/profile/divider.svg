@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="10" viewBox="0 0 860 10" fill="none" role="img" aria-label="Editorial section divider">
+  <title>Editorial section divider</title>
+  <defs>
+    <linearGradient id="divFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1E2A42" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#1E2A42" stop-opacity="1"/>
+      <stop offset="50%" stop-color="#3B82F6" stop-opacity="0.9"/>
+      <stop offset="72%" stop-color="#1E2A42" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#1E2A42" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <line x1="0" y1="5" x2="860" y2="5" stroke="url(#divFade)" stroke-width="1"/>
+  <circle cx="430" cy="5" r="2.2" fill="#60A5FA"/>
+</svg>

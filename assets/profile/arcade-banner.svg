@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="52" viewBox="0 0 860 52" fill="none" role="img" aria-label="Contribution Arcade live header">
+  <title>Contribution Arcade live header</title>
+  <defs>
+    <style>
+      .eq1 { animation: eqA 1.4s ease-in-out infinite; transform-origin: center bottom; }
+      .eq2 { animation: eqB 1.9s ease-in-out infinite; transform-origin: center bottom; }
+      .eq3 { animation: eqA 1.6s ease-in-out 0.3s infinite; transform-origin: center bottom; }
+      .eq4 { animation: eqB 1.3s ease-in-out 0.2s infinite; transform-origin: center bottom; }
+      .arc-dot { animation: arcPulse 2.4s ease-in-out infinite; }
+      @keyframes eqA { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
+      @keyframes eqB { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.35); } }
+      @keyframes arcPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+      @media (prefers-reduced-motion: reduce) {
+        .eq1, .eq2, .eq3, .eq4, .arc-dot { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="859" height="51" rx="10" fill="#101726" stroke="#1E2A42" stroke-width="1"/>
+  <circle cx="26" cy="26" r="4" fill="#60A5FA" class="arc-dot"/>
+  <text x="42" y="30" fill="#F8FAFC" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="0.4">Contribution Arcade</text>
+  <text x="192" y="30" fill="#94A3B8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" letter-spacing="0.8">AUTO-SYNCED EVERY 12H  ·  BOMBERMAN &amp; SNAKE</text>
+  <g fill="#3B82F6">
+    <rect x="798" y="16" width="3.5" height="20" rx="1.75" class="eq1"/>
+    <rect x="806" y="16" width="3.5" height="20" rx="1.75" class="eq2" fill="#60A5FA"/>
+    <rect x="814" y="16" width="3.5" height="20" rx="1.75" class="eq3"/>
+    <rect x="822" y="16" width="3.5" height="20" rx="1.75" class="eq4" fill="#93C5FD"/>
+  </g>
+</svg>
