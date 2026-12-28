@@ -324,15 +324,19 @@ def _build_hero_frame(frame_idx: int) -> PixelCanvas:
     c.px(171, 56, LEAF); c.px(173, 55, LEAF)
     c.px(175, 54, LEAF); c.px(177, 57, LEAF)
 
-    # Dual monitors on desk
+    # Dual monitors on desk with animated live code lines
     # Left angled monitor
     c.rect(182, 48, 22, 15, OBSIDIAN)
     c.outline_rect(182, 48, 22, 15, BORDER_HI)
     c.rect(184, 50, 18, 11, NIGHT_DEEP)
-    c.rect(186, 52, 8, 1, CYAN)
-    c.rect(186, 54, 14, 1, SILVER)
-    c.rect(188, 56, 10, 1, CYAN_LIGHT)
-    c.rect(186, 58, 6, 1, BORDER_HI)
+    left_lengths = [
+        (6 + (frame_idx % 3) * 2, CYAN),
+        (10 + ((frame_idx + 1) % 3) * 2, SILVER),
+        (8 + ((frame_idx + 2) % 3) * 2, CYAN_LIGHT),
+        (4 + (frame_idx % 4) * 2, BORDER_HI),
+    ]
+    for idx_l, (lw, lcol) in enumerate(left_lengths):
+        c.rect(186, 52 + idx_l * 2, min(14, lw), 1, lcol)
     c.rect(191, 63, 4, 5, GRAPHITE)
     c.rect(187, 67, 12, 2, STEEL_MID)
 
@@ -340,11 +344,19 @@ def _build_hero_frame(frame_idx: int) -> PixelCanvas:
     c.rect(206, 44, 30, 19, OBSIDIAN)
     c.outline_rect(206, 44, 30, 19, WHITE)
     c.rect(208, 46, 26, 15, "#0D1829")
-    c.rect(210, 48, 12, 1, CYAN)
-    c.rect(210, 51, 20, 1, WHITE)
-    c.rect(212, 53, 16, 1, CYAN_LIGHT)
-    c.rect(212, 55, 10, 1, AMBER)
-    c.rect(210, 57, 18, 1, SILVER)
+    main_bars = [
+        (210, 48, 8 + (frame_idx % 4) * 2, CYAN),
+        (210, 51, 14 + ((frame_idx + 1) % 4) * 2, WHITE),
+        (212, 53, 10 + ((frame_idx + 2) % 4) * 2, CYAN_LIGHT),
+        (212, 55, 6 + ((frame_idx + 3) % 3) * 3, AMBER),
+        (210, 57, 12 + (frame_idx % 3) * 3, SILVER),
+    ]
+    for bx, by, bw, bcol in main_bars:
+        c.rect(bx, by, min(22, bw), 1, bcol)
+    # Tiny typing caret on active code line
+    caret_row = 48 + (frame_idx % 4) * 3
+    if caret_row <= 57:
+        c.rect(230, caret_row, 2, 1, CYAN_LIGHT)
     c.rect(219, 63, 4, 5, STEEL_MID)
     c.rect(214, 67, 14, 2, BORDER_HI)
 
@@ -413,7 +425,7 @@ def _build_hero_frame(frame_idx: int) -> PixelCanvas:
         shadow_color=OBSIDIAN,
     )
     # Blinking cyan block cursor beside title
-    if frame_idx in (0, 1):
+    if frame_idx in (0, 1, 2):
         c.rect(14 + title_w + 4, 30, 5, 14, CYAN)
 
     # Crisp 2px cyan accent underline
@@ -433,14 +445,14 @@ def _build_hero_frame(frame_idx: int) -> PixelCanvas:
 
 
 def generate_hero_scene(out_path: Path, scale: int = 3) -> Path:
-    frames = [_build_hero_frame(i) for i in range(4)]
+    frames = [_build_hero_frame(i) for i in range(6)]
     return save_animated_svg(
         frames,
         out_path,
-        frame_durations_ms=[650, 650, 650, 650],
+        frame_durations_ms=[500, 500, 500, 500, 500, 500],
         scale=scale,
         title="NOXSANS.EXE 16-Bit Midnight Coding Scene",
-        desc="Animated 16-bit pixel-art hero scene featuring Muhammad Ihsan Hanafi (NoxSans) coding at night under a city skyline.",
+        desc="Animated 6-frame 16-bit pixel-art hero scene featuring live coding monitors, twinkling stars, drifting coffee steam, and blinking cursor.",
     )
 
 
@@ -871,52 +883,85 @@ def make_status_hud() -> PixelCanvas:
     return c
 
 
-def make_arcade_header() -> PixelCanvas:
+def generate_arcade_header(out_path: Path, scale: int = 3) -> Path:
     w, h = 280, 18
-    c = PixelCanvas(w, h, bg=OBSIDIAN)
-    c.draw_panel(0, 0, w, h, bg=CHARCOAL, border=STEEL_MID, accent_corner=CYAN)
-    # Left pixel Pac-man icon (amber accent)
-    c.oval(14, 9, 4, 4, AMBER)
-    c.rect(15, 8, 4, 2, CHARCOAL)
-    c.px(15, 6, OBSIDIAN)
-    c.rect(22, 8, 2, 2, WHITE)
-    c.rect(27, 8, 2, 2, CYAN_DIM)
-    c.draw_text_centered(
-        "PIXEL ARCADE // LIVE CONTRIBUTION RUNS",
-        y=7,
-        color=WHITE,
-        scale=1,
-        letter_spacing=1,
-        compact=True,
+    frames: list[PixelCanvas] = []
+    for f in range(4):
+        c = PixelCanvas(w, h, bg=OBSIDIAN)
+        c.draw_panel(0, 0, w, h, bg=CHARCOAL, border=STEEL_MID, accent_corner=CYAN)
+        # Left chomping amber Pac-man advancing slightly toward pulsing pellets
+        px = 12 + (f if f < 3 else 1)
+        c.oval(px, 9, 4, 4, AMBER)
+        if f % 2 == 0:
+            c.rect(px + 1, 8, 4, 2, CHARCOAL)
+            c.rect(px + 2, 7, 3, 4, CHARCOAL)
+        else:
+            c.rect(px + 1, 9, 4, 1, CHARCOAL)
+        c.px(px + 1, 6, OBSIDIAN)
+        c.rect(22, 8, 2, 2, WHITE if f % 2 == 0 else CYAN_DIM)
+        c.rect(27, 8, 2, 2, CYAN_DIM if f % 2 == 0 else WHITE)
+        c.draw_text_centered(
+            "PIXEL ARCADE // LIVE CONTRIBUTION RUNS",
+            y=7,
+            color=WHITE,
+            scale=1,
+            letter_spacing=1,
+            compact=True,
+        )
+        # Right gliding 4-segment cyan pixel snake
+        sx = 244 + (f if f < 3 else 1)
+        c.rect(sx, 8, 4, 2, CYAN_DIM)
+        c.rect(sx + 5, 8, 4, 2, CYAN)
+        c.rect(sx + 10, 8, 4, 2, CYAN_LIGHT)
+        c.rect(sx + 15, 7, 4, 4, WHITE)
+        c.px(sx + 17, 8, OBSIDIAN)
+        # Snack dot ahead of snake
+        c.rect(269, 8, 2, 2, AMBER if f % 2 == 0 else CYAN)
+        frames.append(c)
+
+    return save_animated_svg(
+        frames,
+        out_path,
+        frame_durations_ms=[380, 380, 380, 380],
+        scale=scale,
+        title="Pixel Arcade Live Contribution Runs Header",
+        desc="Animated 4-frame arcade header featuring a chomping Pac-man and gliding cyan snake.",
     )
-    # Right pixel snake trail
-    c.rect(246, 8, 4, 2, CYAN_DIM)
-    c.rect(251, 8, 4, 2, CYAN)
-    c.rect(256, 8, 4, 2, CYAN_LIGHT)
-    c.rect(261, 7, 4, 4, WHITE)
-    c.px(263, 8, OBSIDIAN)
-    return c
 
 
-def make_footer_transmission() -> PixelCanvas:
+def generate_footer_transmission(out_path: Path, scale: int = 3) -> Path:
     w, h = 280, 32
-    c = PixelCanvas(w, h, bg=OBSIDIAN)
-    c.draw_panel(0, 0, w, h, bg=CHARCOAL, border=STEEL_MID, accent_corner=CYAN, top_strip=CYAN_DEEP)
-    for idx, bh in enumerate((3, 5, 7, 9)):
-        c.rect(12 + idx * 4, 15 - bh, 2, bh, CYAN if idx == 3 else CYAN_DIM)
-        c.rect(w - 14 - idx * 4, 15 - bh, 2, bh, CYAN if idx == 3 else CYAN_DIM)
-    c.draw_text_centered("NOXSANS.EXE // END OF TRANSMISSION", y=7, color=WHITE, scale=1, letter_spacing=1, compact=True)
-    c.rect(60, 15, w - 120, 1, GRAPHITE)
-    c.rect(120, 15, 40, 1, CYAN)
-    c.draw_text_centered(
-        "ENGINEERING INTELLIGENCE, BUILDING POSSIBILITIES.",
-        y=20,
-        color=CYAN_LIGHT,
-        scale=1,
-        letter_spacing=1,
-        compact=True,
+    frames: list[PixelCanvas] = []
+    for f in range(4):
+        c = PixelCanvas(w, h, bg=OBSIDIAN)
+        c.draw_panel(0, 0, w, h, bg=CHARCOAL, border=STEEL_MID, accent_corner=CYAN, top_strip=CYAN_DEEP)
+        active_bars = (f % 4) + 1
+        for idx, bh in enumerate((3, 5, 7, 9)):
+            lit = idx < active_bars
+            col = WHITE if (idx == active_bars - 1) else (CYAN if lit else GRAPHITE)
+            c.rect(12 + idx * 4, 15 - bh, 2, bh, col)
+            c.rect(w - 14 - idx * 4, 15 - bh, 2, bh, col)
+        c.draw_text_centered("NOXSANS.EXE // END OF TRANSMISSION", y=7, color=WHITE, scale=1, letter_spacing=1, compact=True)
+        c.rect(60, 15, w - 120, 1, GRAPHITE)
+        c.rect(120, 15, 40, 1, CYAN if f % 2 == 0 else CYAN_LIGHT)
+        c.draw_text_centered(
+            "ENGINEERING INTELLIGENCE, BUILDING POSSIBILITIES.",
+            y=20,
+            color=CYAN_LIGHT,
+            scale=1,
+            letter_spacing=1,
+            compact=True,
+        )
+        frames.append(c)
+
+    return save_animated_svg(
+        frames,
+        out_path,
+        frame_durations_ms=[550, 550, 550, 550],
+        scale=scale,
+        title="NOXSANS.EXE End of Transmission Footer",
+        desc="Animated footer with pulsing cyan transmission signal bars.",
     )
-    return c
 
 
 def main() -> None:
@@ -967,8 +1012,8 @@ def main() -> None:
     generated.append(generate_profile_card(ASSETS / "interface" / "profile-card.svg", scale=3))
     generated.append(make_divider().save_svg(ASSETS / "interface" / "divider.svg", scale=3, title="Pixel Section Divider"))
     generated.append(make_status_hud().save_svg(ASSETS / "interface" / "status-hud.svg", scale=3, title="NoxSans RPG Player Focus HUD"))
-    generated.append(make_arcade_header().save_svg(ASSETS / "interface" / "arcade-cabinet.svg", scale=3, title="Pixel Arcade Contribution Log Header"))
-    generated.append(make_footer_transmission().save_svg(ASSETS / "interface" / "footer-transmission.svg", scale=3, title="NOXSANS.EXE End of Transmission Footer"))
+    generated.append(generate_arcade_header(ASSETS / "interface" / "arcade-cabinet.svg", scale=3))
+    generated.append(generate_footer_transmission(ASSETS / "interface" / "footer-transmission.svg", scale=3))
 
     btn_specs = [
         ("btn-github.svg", "GITHUB", "github", CYAN),
