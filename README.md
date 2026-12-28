@@ -1,119 +1,321 @@
-<div align="center">
-  <img
-    src="./assets/image.png"
-    alt="NoxSans - Software Engineer"
-    width="100%"
-  />
-</div>
-
-<br/>
-<div align="center">
-
-# Hi there, I'm Muhammad Ihsan Hanafi 👋
-### (*NoxSans*)
-
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=520&lines=Informatics+Student;Aspiring+Software+Engineer;Web+%26+Backend+Developer;Tech+%26+Cybersecurity+Enthusiast)](https://git.io/typing-svg)
+<a id="01-game-intro"></a>
 
 <p align="center">
-  <em>Building, learning, and crafting digital experiences through code.</em>
+  <img src="./assets/interface/hero-title.svg" width="720" height="132" alt="NOXSANS.EXE retro RPG developer profile header" />
 </p>
 
-[![Profile Views](https://komarev.com/ghpvc/?username=NoxSans24&style=flat-square&color=blueviolet)](https://github.com/NoxSans24)
+<!-- 01 // GAME INTRO -->
+<table>
+  <tr>
+    <td width="220" align="center" valign="middle">
+      <img src="./assets/character/noxsans-idle.svg" width="192" height="192" alt="NoxSans animated 16-bit monochrome pixel character working on a laptop" />
+    </td>
+    <td valign="middle">
+      <h3>Muhammad Ihsan Hanafi (NoxSans)</h3>
+      <p>
+        Informatics Student | Aspiring Software Engineer | Web &amp; Backend Developer<br />
+        Technology and Cybersecurity Enthusiast
+      </p>
+      <p>
+        <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=3200&pause=1000&color=F2F2F2&background=0B0B0D00&vCenter=true&width=430&height=28&lines=Engineering+Intelligence%2C+Building+Possibilities.;Web+%26+Backend+Development;Database+Systems+%26+Cybersecurity;Code-Generated+Monochrome+Pixel+Profile" alt="Typing subtitle: Engineering Intelligence, Building Possibilities." />
+      </p>
+      <p>
+        <img src="https://komarev.com/ghpvc/?username=NoxSans24&label=PROFILE+VISITORS&color=29292E&style=flat-square" alt="Profile visitor counter for NoxSans24" />
+      </p>
+      <p>
+        <a href="https://github.com/NoxSans24">GitHub: @NoxSans24</a>
+      </p>
+    </td>
+  </tr>
+</table>
 
-</div>
-About Me
+<p align="center">
+  <a href="#02-player-profile">Player Profile</a> |
+  <a href="#03-skill-inventory">Skill Inventory</a> |
+  <a href="#04-current-missions">Current Missions</a> |
+  <a href="#05-project-quest-board">Quest Board</a> |
+  <a href="#06-player-statistics">Player Stats</a> |
+  <a href="#07-npc-dialogue">Dialogue</a> |
+  <a href="#08-pixel-arcade">Pixel Arcade</a> |
+  <a href="#09-communication-terminal">Terminal</a>
+</p>
 
-I'm Muhammad Ihsan Hanafi, also known as NoxSans.
+<p align="center">
+  <img src="./assets/interface/divider.svg" width="720" height="24" alt="Pixel art horizontal divider" />
+</p>
 
-I'm an Informatics student with an interest in software development, web technologies, databases, and cybersecurity. I enjoy turning ideas into practical projects while continuously improving my technical skills.
+<!-- 02 // PLAYER PROFILE -->
+<a id="02-player-profile"></a>
 
-Areas of Interest
-Web Development
-Backend Development
-Database Management
-Cybersecurity
-Software Development
-Robotics
-Currently Learning
+## 02 // Player Profile
 
-Golang · Web Development · DBMS · Backend Development
+<p align="center">
+  <img src="./assets/interface/status-hud.svg" width="720" height="168" alt="NoxSans RPG character status HUD showing thematic focus areas" />
+</p>
 
-## 💻 Tech Stack
+I'm Muhammad Ihsan Hanafi, also known as NoxSans. I'm an Informatics student with an interest in software development, web technologies, databases, and cybersecurity. I enjoy turning ideas into practical projects while continuously improving my technical skills.
 
-**Languages**
+| Field | Status Record |
+| :--- | :--- |
+| **Player Name** | Muhammad Ihsan Hanafi |
+| **Alias** | NoxSans (`NoxSans24`) |
+| **Role** | Informatics Student, Aspiring Software Engineer, Web &amp; Backend Developer |
+| **Focus** | Technology and Cybersecurity Enthusiast |
+| **Tagline** | Engineering Intelligence, Building Possibilities. |
+| **Interests** | Web Development, Backend Development, Database Management, Cybersecurity, Software Development, Robotics |
+| **Active Learning** | Golang, Web Development, DBMS, Backend Development |
 
-![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white) ![Go](https://img.shields.io/badge/go-%2300ADD8.svg?style=for-the-badge&logo=go&logoColor=white) ![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white) ![PHP](https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white) ![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white)
+<details>
+  <summary><strong>Inspect Character Sprite Sheets (Code-Generated)</strong></summary>
+  <br />
+  <p align="center">
+    <img src="./assets/character/noxsans-poses.svg" width="636" height="414" alt="NoxSans 4x2 character pose sprite sheet" />
+  </p>
+  <p align="center">
+    <img src="./assets/character/noxsans-expressions.svg" width="480" height="597" alt="NoxSans 3x3 character expression sprite sheet" />
+  </p>
+  <p align="center">
+    All sprites are generated programmatically by <code>generator/generate_pixel_art.py</code> and can be customized offline in <code>pixel_character_generator.html</code>.
+  </p>
+</details>
 
-**Frameworks & Runtime**
+<p align="center">
+  <img src="./assets/interface/divider.svg" width="720" height="24" alt="Pixel art horizontal divider" />
+</p>
 
-![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white) ![Laravel](https://img.shields.io/badge/laravel-%23FF2D20.svg?style=for-the-badge&logo=laravel&logoColor=white) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white)
+<!-- 03 // SKILL INVENTORY -->
+<a id="03-skill-inventory"></a>
 
-**Databases**
+## 03 // Skill Inventory
 
-![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white)
+Every technology from the original profile stack is organized into monochrome RPG inventory slots.
 
-**Data Science**
+| Slot | Category | Equipped Items |
+| :---: | :--- | :--- |
+| <img src="./assets/skills/programming-weapons.svg" width="56" height="56" alt="Programming Weapons pixel icon" /> | **Programming Weapons** | `Python` `Java` `Go` `JavaScript` `C#` `PHP` `C` `HTML` `CSS` |
+| <img src="./assets/skills/web-equipment.svg" width="56" height="56" alt="Web Development Equipment pixel icon" /> | **Web Development Equipment** | `HTML` `CSS` `JavaScript` `Next.js` `Laravel` `Node.js` |
+| <img src="./assets/skills/database-storage.svg" width="56" height="56" alt="Database Storage pixel icon" /> | **Database Storage** | `MySQL` `MongoDB` |
+| <img src="./assets/skills/data-science-lab.svg" width="56" height="56" alt="Data Science Laboratory pixel icon" /> | **Data Science Laboratory** | `Anaconda` `Pandas` `NumPy` `SciPy` `Matplotlib` `Scikit-learn` |
+| <img src="./assets/skills/design-tools.svg" width="56" height="56" alt="Design Tools pixel icon" /> | **Design Tools** | `Canva` `Figma` |
+| <img src="./assets/skills/deployment-equipment.svg" width="56" height="56" alt="Deployment Equipment pixel icon" /> | **Deployment &amp; Dev Tools** | `Vercel` `Netlify` `Git` `GitHub` `VS Code` `NetBeans` |
+| <img src="./assets/skills/hardware-networking.svg" width="56" height="56" alt="Hardware and Networking pixel icon" /> | **Hardware &amp; Networking** | `Arduino` `Cisco` |
+| <img src="./assets/skills/gaming-platforms.svg" width="56" height="56" alt="Gaming Platforms pixel icon" /> | **Gaming Platforms** | `Riot Games` `Steam` `Xbox` |
 
-![Anaconda](https://img.shields.io/badge/Anaconda-%2344A833.svg?style=for-the-badge&logo=anaconda&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white) ![SciPy](https://img.shields.io/badge/SciPy-%230C55A5.svg?style=for-the-badge&logo=scipy&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-%23ffffff.svg?style=for-the-badge&logo=Matplotlib&logoColor=black) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white)
+<p align="center">
+  <img src="./assets/interface/divider.svg" width="720" height="24" alt="Pixel art horizontal divider" />
+</p>
 
-**Design**
+<!-- 04 // CURRENT MISSIONS -->
+<a id="04-current-missions"></a>
 
-![Canva](https://img.shields.io/badge/Canva-%2300C4CC.svg?style=for-the-badge&logo=Canva&logoColor=white) ![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white)
+## 04 // Current Missions
 
-**Deployment & Version Control**
+| Mission ID | Active Track | Objective | Status |
+| :--- | :--- | :--- | :--- |
+| `MISSION 01` | **Golang** | Practice backend services, tooling, and core language idioms | Active |
+| `MISSION 02` | **Web Development** | Build structured web applications across frontend and backend stacks | Active |
+| `MISSION 03` | **DBMS** | Deepen relational modeling, indexing, and SQL/NoSQL data management | Active |
+| `MISSION 04` | **Backend Development** | Strengthen API design, server architecture, and security fundamentals | Active |
 
-![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white) ![Netlify](https://img.shields.io/badge/netlify-%23000000.svg?style=for-the-badge&logo=netlify&logoColor=#00C7B7) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white)
+<p align="center">
+  <img src="./assets/interface/divider.svg" width="720" height="24" alt="Pixel art horizontal divider" />
+</p>
 
-**Hardware & Networking**
+<!-- 05 // PROJECT QUEST BOARD -->
+<a id="05-project-quest-board"></a>
 
-![Arduino](https://img.shields.io/badge/-Arduino-00979D?style=for-the-badge&logo=Arduino&logoColor=white) ![Cisco](https://img.shields.io/badge/cisco-%23049fd9.svg?style=for-the-badge&logo=cisco&logoColor=black)
+## 05 // Project Quest Board
 
-**Gaming Platforms**
+> Note: Individual repository URLs are linked directly when confirmed under `NoxSans24`. Browse all public repositories on [github.com/NoxSans24](https://github.com/NoxSans24?tab=repositories).
 
-![Riot Games](https://img.shields.io/badge/riotgames-D32936.svg?style=for-the-badge&logo=riotgames&logoColor=white) ![Steam](https://img.shields.io/badge/steam-%23000000.svg?style=for-the-badge&logo=steam&logoColor=white) ![Xbox](https://img.shields.io/badge/xbox-%23107C10.svg?style=for-the-badge&logo=xbox&logoColor=white)
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <p align="center">
+        <img src="./assets/projects/library-management.svg" width="384" height="216" alt="Library Management System pixel quest card" />
+      </p>
+      <h4>QUEST 01: Library Management System</h4>
+      <p>Catalog, borrowing records, and member administration quest slot.</p>
+      <p><strong>Stack:</strong> <code>[Confirm stack before publish]</code><br />
+      <strong>Status:</strong> Pending repository link<br />
+      <strong>Repository:</strong> <a href="https://github.com/NoxSans24?tab=repositories">View NoxSans24 Repositories</a></p>
+    </td>
+    <td width="50%" valign="top">
+      <p align="center">
+        <img src="./assets/projects/pos-rumah-makan.svg" width="384" height="216" alt="POS Rumah Makan pixel quest card" />
+      </p>
+      <h4>QUEST 02: POS Rumah Makan</h4>
+      <p>Point-of-sale order entry, menu handling, and receipt workflow quest slot.</p>
+      <p><strong>Stack:</strong> <code>[Confirm stack before publish]</code><br />
+      <strong>Status:</strong> Pending repository link<br />
+      <strong>Repository:</strong> <a href="https://github.com/NoxSans24?tab=repositories">View NoxSans24 Repositories</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <p align="center">
+        <img src="./assets/projects/healthymeal.svg" width="384" height="216" alt="HealthyMeal pixel quest card" />
+      </p>
+      <h4>QUEST 03: HealthyMeal</h4>
+      <p>Meal planning and nutrition tracking application quest slot.</p>
+      <p><strong>Stack:</strong> <code>HTML</code><br />
+      <strong>Status:</strong> Front-End<br />
+      <strong>Repository:</strong> <a href="https://github.com/NoxSans24/HealthyMeal">NoxSans24/HealthyMeal</a></p>
+    </td>
+    <td width="50%" valign="top">
+      <p align="center">
+        <img src="./assets/projects/data-science-projects.svg" width="384" height="216" alt="Data Science Projects pixel quest card" />
+      </p>
+      <h4>QUEST 04: Data Science Projects</h4>
+      <p>Exploratory analysis, plotting, and machine learning experiments using the Python data stack.</p>
+      <p><strong>Stack:</strong> <code>Python</code> <code>Pandas</code> <code>NumPy</code> <code>SciPy</code> <code>Matplotlib</code> <code>Scikit-learn</code><br />
+      <strong>Repository:</strong> <a href="https://github.com/NoxSans24/student-prediction-system">NoxSans24/student-prediction-system</a> | <a href="https://github.com/NoxSans24?tab=repositories">All Repositories</a></p>
+    </td>
+  </tr>
+</table>
 
-### Development Tools
+<details>
+  <summary><strong>Thematic RPG Role Badges (Not Verified Real-World Awards)</strong></summary>
+  <br />
+  <table>
+    <tr>
+      <td align="center" width="25%">
+        <img src="./assets/achievements/project-builder.svg" width="84" height="84" alt="Project Builder thematic pixel medallion" /><br />
+        <strong>Project Builder</strong>
+      </td>
+      <td align="center" width="25%">
+        <img src="./assets/achievements/code-explorer.svg" width="84" height="84" alt="Code Explorer thematic pixel medallion" /><br />
+        <strong>Code Explorer</strong>
+      </td>
+      <td align="center" width="25%">
+        <img src="./assets/achievements/problem-solver.svg" width="84" height="84" alt="Problem Solver thematic pixel medallion" /><br />
+        <strong>Problem Solver</strong>
+      </td>
+      <td align="center" width="25%">
+        <img src="./assets/achievements/continuous-learner.svg" width="84" height="84" alt="Continuous Learner thematic pixel medallion" /><br />
+        <strong>Continuous Learner</strong>
+      </td>
+    </tr>
+  </table>
+</details>
 
-`VS Code` · `Git` · `GitHub` · `MySQL` · `NetBeans`
+<p align="center">
+  <img src="./assets/interface/divider.svg" width="720" height="24" alt="Pixel art horizontal divider" />
+</p>
 
----
+<!-- 06 // PLAYER STATISTICS -->
+<a id="06-player-statistics"></a>
 
-## 🌐 Socials
+## 06 // Player Statistics
 
-[![Discord](https://img.shields.io/badge/Discord-%237289DA.svg?logo=discord&logoColor=white)](https://discord.gg/9bAd2vqsN) [![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/sans_ihsan24) [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/M%20Ihsan%20Hanafi) [![TikTok](https://img.shields.io/badge/TikTok-%23000000.svg?logo=TikTok&logoColor=white)](https://tiktok.com/@Sans) [![Email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:ihcsan2hanafi@gmail.com)
+<p align="center">
+  <img src="https://github-readme-stats.shion.dev/api?username=NoxSans24&show_icons=true&bg_color=0B0B0D&title_color=F2F2F2&text_color=B8B8C0&icon_color=F2F2F2&border_color=29292E&hide_border=false&include_all_commits=false&count_private=false" width="440" height="175" alt="GitHub statistics card for NoxSans24" />
+  <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=NoxSans24&layout=compact&bg_color=0B0B0D&title_color=F2F2F2&text_color=B8B8C0&border_color=29292E&hide_border=false&include_all_commits=false&count_private=false" width="330" height="175" alt="Most used programming languages for NoxSans24" />
+</p>
 
----
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=NoxSans24&background=0B0B0D&border=29292E&stroke=29292E&ring=F2F2F2&fire=F2F2F2&currStreakNum=F2F2F2&sideNums=F2F2F2&currStreakLabel=B8B8C0&sideLabels=B8B8C0&dates=B8B8C0" width="495" height="175" alt="GitHub contribution streak statistics for NoxSans24" />
+</p>
 
-## 📊 GitHub Stats
+<p align="center">
+  <sub>If external stat widgets are temporarily unavailable, check live activity directly at <a href="https://github.com/NoxSans24">github.com/NoxSans24</a>.</sub>
+</p>
 
-<div align="center">
+<p align="center">
+  <img src="./assets/interface/divider.svg" width="720" height="24" alt="Pixel art horizontal divider" />
+</p>
 
-![](https://github-readme-stats.shion.dev/api?username=NoxSans24&theme=tokyonight&hide_border=false&include_all_commits=false&count_private=false)<br/>
-![](https://streak-stats.demolab.com/?user=NoxSans24&theme=tokyonight&hide_border=false)<br/>
-![](https://github-readme-stats.shion.dev/api/top-langs/?username=NoxSans24&theme=tokyonight&hide_border=false&include_all_commits=false&count_private=false&layout=compact)
+<!-- 07 // NPC DIALOGUE -->
+<a id="07-npc-dialogue"></a>
 
-</div>
+## 07 // NPC Dialogue
 
-### ✍️ Random Dev Quote
+<table>
+  <tr>
+    <td width="112" align="center" valign="middle">
+      <img src="./assets/character/noxsans-avatar.svg" width="96" height="96" alt="NoxSans static pixel avatar in dialogue panel" />
+    </td>
+    <td valign="middle">
+      <p><strong>NOXSANS.EXE // RANDOM TRANSMISSION</strong></p>
+      <p>
+        <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=dark" alt="Random developer quote dialogue card" />
+      </p>
+      <p><sub>Fallback log: keep building, keep debugging, keep learning.</sub></p>
+    </td>
+  </tr>
+</table>
 
-<div align="center">
+<p align="center">
+  <img src="./assets/interface/divider.svg" width="720" height="24" alt="Pixel art horizontal divider" />
+</p>
 
-<img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Random dev quote" />
+<!-- 08 // PIXEL ARCADE -->
+<a id="08-pixel-arcade"></a>
 
-</div>
+## 08 // Pixel Arcade
 
----
-<div align="center">
-<picture data-importer="pacman">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NoxSans24/NoxSans24/pacman-output/bomberman-contribution-graph-dark.svg?game=bomberman">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NoxSans24/NoxSans24/pacman-output/bomberman-contribution-graph.svg?game=bomberman">
-  <img alt="pacman contribution graph" src="https://raw.githubusercontent.com/NoxSans24/NoxSans24/pacman-output/bomberman-contribution-graph.svg?game=bomberman">
-</picture>
+<p align="center">
+  <img src="./assets/interface/arcade-cabinet.svg" width="720" height="72" alt="Pixel Arcade contribution log header" />
+</p>
 
-###
+### Pacman / Bomberman Contribution Graph
 
-<img data-importer="snake" src="https://raw.githubusercontent.com/NoxSans24/NoxSans24/snake-output/snake.svg" alt="Snake animation" />
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NoxSans24/NoxSans24/pacman-output/bomberman-contribution-graph-dark.svg?game=bomberman" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NoxSans24/NoxSans24/pacman-output/bomberman-contribution-graph.svg?game=bomberman" />
+    <img src="https://raw.githubusercontent.com/NoxSans24/NoxSans24/pacman-output/bomberman-contribution-graph.svg?game=bomberman" alt="Pacman and Bomberman contribution graph animation for NoxSans24" />
+  </picture>
+</p>
 
-###
+### Snake Contribution Animation
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NoxSans24/NoxSans24/snake-output/snake.svg" alt="Snake contribution grid animation for NoxSans24" />
+</p>
+
+<details>
+  <summary><strong>Fallback Contribution Activity Graph</strong></summary>
+  <br />
+  <p align="center">
+    <img src="https://github-readme-activity-graph.vercel.app/graph?username=NoxSans24&bg_color=0B0B0D&color=B8B8C0&line=F2F2F2&point=F2F2F2&area=true&area_color=29292E&border_color=29292E&hide_border=false" width="700" alt="GitHub contribution activity graph for NoxSans24" />
+  </p>
+  <p align="center">
+    <sub>Setup workflows for the Pacman and Snake <code>output</code> branch are documented in <a href="./docs/SETUP.md">docs/SETUP.md</a>.</sub>
+  </p>
+</details>
+
+<p align="center">
+  <img src="./assets/interface/divider.svg" width="720" height="24" alt="Pixel art horizontal divider" />
+</p>
+
+<!-- 09 // COMMUNICATION TERMINAL -->
+<a id="09-communication-terminal"></a>
+
+## 09 // Communication Terminal
+
+| Channel | Handle / Address | Direct Link |
+| :--- | :--- | :--- |
+| **GitHub** | `NoxSans24` | [github.com/NoxSans24](https://github.com/NoxSans24) |
+| **LinkedIn** | `M Ihsan Hanafi` | [linkedin.com/in/M Ihsan Hanafi](https://linkedin.com/in/M%20Ihsan%20Hanafi) |
+| **Discord** | `Invite Server` | [discord.gg/9bAd2vqsN](https://discord.gg/9bAd2vqsN) |
+| **Instagram** | `@sans_ihsan24` | [instagram.com/sans_ihsan24](https://instagram.com/sans_ihsan24) |
+| **TikTok** | `@Sans` | [tiktok.com/@Sans](https://tiktok.com/@Sans) |
+| **Email** | `ihcsan2hanafi@gmail.com` | [mailto:ihcsan2hanafi@gmail.com](mailto:ihcsan2hanafi@gmail.com) |
+
+<p align="center">
+  <img src="./assets/interface/divider.svg" width="720" height="24" alt="Pixel art horizontal divider" />
+</p>
+
+<!-- 10 // GAME FOOTER -->
+<a id="10-game-footer"></a>
+
+<p align="center">
+  <img src="./assets/interface/footer-transmission.svg" width="720" height="120" alt="NOXSANS.EXE End of Transmission pixel art footer" />
+</p>
+
+<p align="center">
+  <strong>NOXSANS.EXE</strong><br />
+  END OF TRANSMISSION<br />
+  <em>Engineering Intelligence, Building Possibilities.</em>
+</p>

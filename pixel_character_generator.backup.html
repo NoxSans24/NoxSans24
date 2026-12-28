@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixel Character Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            studio: {
+              bg: '#F7F6F2',
+              card: '#FFFFFF',
+              border: '#E4E2DC',
+              ink: '#18181B',
+              muted: '#71717A',
+              accent: '#5B8DB8',
+              accentDark: '#47749B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F7F6F2;
+      color: #18181B;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    canvas.pixelated {
+      image-rendering: -moz-crisp-edges;
+      image-rendering: -webkit-crisp-edges;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .checkerboard {
+      background-image:
+        linear-gradient(45deg, #EAE8E3 25%, transparent 25%),
+        linear-gradient(-45deg, #EAE8E3 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #EAE8E3 75%),
+        linear-gradient(-45deg, transparent 75%, #EAE8E3 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+      background-color: #FFFFFF;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #D4D1C7; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B8B4A8; }
+
+    input[type="color"] {
+      -webkit-appearance: none;
+      border: 1px solid #E4E2DC;
+      border-radius: 8px;
+      padding: 0;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      background: transparent;
+      overflow: hidden;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    input[type="color"]::-webkit-color-swatch { border: none; border-radius: 7px; }
+
+    .toast-enter {
+      animation: toastIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 10px) scale(0.97); }
+      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER BAR -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-studio-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-studio-ink flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 text-white" viewBox="0 0 16 16" fill="currentColor">
+            <rect x="4" y="2" width="8" height="2"/>
+            <rect x="3" y="4" width="10" height="5"/>
+            <rect x="5" y="6" width="2" height="1" fill="#5B8DB8"/>
+            <rect x="9" y="6" width="2" height="1" fill="#5B8DB8"/>
+            <rect x="4" y="9" width="8" height="5"/>
+            <rect x="2" y="10" width="2" height="3"/>
+            <rect x="12" y="10" width="2" height="3"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-semibold tracking-tight text-studio-ink truncate">Pixel Character Generator</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md bg-studio-bg border border-studio-border font-mono text-[11px] font-medium text-studio-muted">48×48 px</span>
+          </div>
+          <p class="hidden md:block text-xs text-studio-muted truncate">Studio editorial pixel art interaktif dengan berbagai pose & ekspresi</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnRandom" type="button" class="px-3 py-2 rounded-lg border border-studio-border bg-white hover:bg-studio-bg text-xs sm:text-sm font-medium text-studio-ink transition flex items-center gap-1.5" title="Acak karakter">
+          <svg class="w-4 h-4 text-studio-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          <span>Acak</span>
+        </button>
+        <button id="btnReset" type="button" class="px-3 py-2 rounded-lg border border-studio-border bg-white hover:bg-studio-bg text-xs sm:text-sm font-medium text-studio-ink transition flex items-center gap-1.5" title="Pulihkan karakter utama">
+          <svg class="w-4 h-4 text-studio-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <span class="hidden sm:inline">Reset Utama</span>
+        </button>
+        <button id="btnHeaderExport" type="button" class="px-3.5 py-2 rounded-lg bg-studio-ink hover:bg-zinc-800 text-white text-xs sm:text-sm font-medium transition flex items-center gap-1.5 shadow-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Unduh PNG</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+
+      <!-- LEFT: CANVAS STAGE -->
+      <section class="lg:col-span-7 flex flex-col gap-4">
+        <!-- Segmented View Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex p-1 rounded-xl bg-white border border-studio-border shadow-xs">
+            <button data-view="single" class="view-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-studio-ink text-white">Tunggal</button>
+            <button data-view="sheet-expressions" class="view-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-studio-muted hover:text-studio-ink">Sheet Ekspresi (3×3)</button>
+            <button data-view="sheet-poses" class="view-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-studio-muted hover:text-studio-ink">Sheet Pose (4×2)</button>
+          </div>
+          <div id="statusBadge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-studio-border font-mono text-[11px] text-studio-muted">
+            <span class="w-1.5 h-1.5 rounded-full bg-studio-accent"></span>
+            <span id="statusText">48×48 px · Ekspor 8× (384px)</span>
+          </div>
+        </div>
+
+        <!-- Canvas Card -->
+        <div class="bg-white border border-studio-border rounded-2xl p-4 sm:p-6 shadow-xs flex flex-col items-center justify-center relative">
+          <!-- Single Preview Container -->
+          <div id="singleContainer" class="w-full flex flex-col items-center gap-4">
+            <div id="canvasFrame" class="w-full max-w-[440px] aspect-square rounded-xl border border-studio-border overflow-hidden relative flex items-center justify-center cursor-pointer select-none transition" title="Klik untuk ganti ekspresi berikutnya">
+              <canvas id="mainCanvas" class="pixelated w-full h-full block"></canvas>
+              <div class="absolute bottom-2.5 right-2.5 px-2 py-1 rounded-md bg-white/85 backdrop-blur border border-studio-border font-mono text-[10px] text-studio-muted pointer-events-none">
+                Klik kanvas: ganti ekspresi
+              </div>
+            </div>
+
+            <!-- Active Selection Caption -->
+            <div class="flex items-center gap-2 text-xs text-studio-muted">
+              <span class="px-2 py-0.5 rounded bg-studio-bg border border-studio-border text-studio-ink font-medium" id="activePoseLabel">Duduk Santai</span>
+              <span>·</span>
+              <span class="px-2 py-0.5 rounded bg-studio-bg border border-studio-border text-studio-ink font-medium" id="activeExprLabel">Tenang</span>
+            </div>
+          </div>
+
+          <!-- Sheet Preview Container -->
+          <div id="sheetContainer" class="hidden w-full flex flex-col items-center gap-3">
+            <div id="sheetFrame" class="w-full rounded-xl border border-studio-border overflow-hidden p-3 sm:p-4 bg-studio-bg flex items-center justify-center">
+              <canvas id="sheetCanvas" class="pixelated max-w-full h-auto cursor-pointer rounded-lg"></canvas>
+            </div>
+            <p class="text-xs text-studio-muted text-center">Klik salah satu kotak untuk memilihnya dan kembali ke pratinjau tunggal.</p>
+          </div>
+        </div>
+
+        <!-- Quick Action Strip (Single Mode) -->
+        <div class="bg-white border border-studio-border rounded-2xl p-2.5 sm:p-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="toggleFlip" type="button" class="toggle-chip px-3 py-1.5 rounded-lg border text-xs font-medium transition flex items-center gap-1.5">
+              <span>↔</span><span>Cermin</span>
+            </button>
+            <button id="toggleGrid" type="button" class="toggle-chip px-3 py-1.5 rounded-lg border text-xs font-medium transition flex items-center gap-1.5">
+              <span>#</span><span>Grid Pixel</span>
+            </button>
+            <button id="toggleIdle" type="button" class="toggle-chip px-3 py-1.5 rounded-lg border text-xs font-medium transition flex items-center gap-1.5">
+              <span>●</span><span>Animasi Idle</span>
+            </button>
+            <button id="toggleEffects" type="button" class="toggle-chip px-3 py-1.5 rounded-lg border text-xs font-medium transition flex items-center gap-1.5">
+              <span>✦</span><span>Efek Ekspresi</span>
+            </button>
+            <button id="toggleTransparent" type="button" class="toggle-chip px-3 py-1.5 rounded-lg border text-xs font-medium transition flex items-center gap-1.5">
+              <span>◫</span><span>Transparan</span>
+            </button>
+          </div>
+
+          <button id="btnCopyQuick" type="button" class="px-3 py-1.5 rounded-lg border border-studio-border bg-studio-bg hover:bg-zinc-200/70 text-xs font-medium text-studio-ink transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Salin PNG</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- RIGHT: CONTROL SIDEBAR -->
+      <aside class="lg:col-span-5 bg-white border border-studio-border rounded-2xl overflow-hidden flex flex-col">
+        <!-- Tab Headers -->
+        <div class="grid grid-cols-4 border-b border-studio-border bg-studio-bg/60">
+          <button data-tab="pose" class="tab-btn py-3 px-2 text-xs font-semibold border-b-2 transition border-studio-ink text-studio-ink bg-white">Pose & Ekspresi</button>
+          <button data-tab="appearance" class="tab-btn py-3 px-2 text-xs font-medium border-b-2 transition border-transparent text-studio-muted hover:text-studio-ink">Tampilan</button>
+          <button data-tab="colors" class="tab-btn py-3 px-2 text-xs font-medium border-b-2 transition border-transparent text-studio-muted hover:text-studio-ink">Warna</button>
+          <button data-tab="export" class="tab-btn py-3 px-2 text-xs font-medium border-b-2 transition border-transparent text-studio-muted hover:text-studio-ink">Latar & Ekspor</button>
+        </div>
+
+        <!-- Tab Panels -->
+        <div class="p-4 sm:p-5 space-y-6 max-h-[680px] overflow-y-auto">
+
+          <!-- TAB 1: POSE & EKSPRESI -->
+          <div id="tab-pose" class="tab-panel space-y-5">
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-studio-muted">Pose Karakter</h2>
+                <span class="font-mono text-[11px] text-studio-muted">8 pilihan</span>
+              </div>
+              <div id="poseGrid" class="grid grid-cols-2 gap-2"></div>
+            </div>
+
+            <div class="border-t border-studio-border pt-4">
+              <div class="flex items-center justify-between mb-2.5">
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-studio-muted">Ekspresi Wajah</h2>
+                <span class="font-mono text-[11px] text-studio-muted">9 pilihan</span>
+              </div>
+              <div id="exprGrid" class="grid grid-cols-3 gap-2"></div>
+            </div>
+          </div>
+
+          <!-- TAB 2: TAMPILAN -->
+          <div id="tab-appearance" class="tab-panel hidden space-y-5">
+            <div>
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-studio-muted mb-2.5">Gaya Rambut</h2>
+              <div id="hairGrid" class="grid grid-cols-2 gap-2"></div>
+            </div>
+
+            <div class="border-t border-studio-border pt-4">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-studio-muted mb-2.5">Kacamata</h2>
+              <div id="glassesGrid" class="grid grid-cols-2 gap-2"></div>
+            </div>
+
+            <div class="border-t border-studio-border pt-4">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-studio-muted mb-2.5">Pakaian</h2>
+              <div id="outfitGrid" class="grid grid-cols-2 gap-2"></div>
+            </div>
+
+            <div class="border-t border-studio-border pt-4">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-studio-muted mb-2.5">Aksesoris</h2>
+              <div class="space-y-2">
+                <label class="flex items-center justify-between p-3 rounded-xl border border-studio-border hover:bg-studio-bg/50 cursor-pointer transition">
+                  <div>
+                    <div class="text-sm font-medium text-studio-ink">Kaos Dalam Putih</div>
+                    <div class="text-xs text-studio-muted">Terlihat tipis di kerah kemeja</div>
+                  </div>
+                  <input id="chkUndershirt" type="checkbox" class="w-4 h-4 accent-[#5B8DB8] rounded" />
+                </label>
+                <label class="flex items-center justify-between p-3 rounded-xl border border-studio-border hover:bg-studio-bg/50 cursor-pointer transition">
+                  <div>
+                    <div class="text-sm font-medium text-studio-ink">Jam Tangan Hitam</div>
+                    <div class="text-xs text-studio-muted">Jam tangan chunky di pergelangan kiri</div>
+                  </div>
+                  <input id="chkWatch" type="checkbox" class="w-4 h-4 accent-[#5B8DB8] rounded" />
+                </label>
+                <label class="flex items-center justify-between p-3 rounded-xl border border-studio-border hover:bg-studio-bg/50 cursor-pointer transition">
+                  <div>
+                    <div class="text-sm font-medium text-studio-ink">Kursi / Stool</div>
+                    <div class="text-xs text-studio-muted">Tampilkan kursi kayu untuk pose duduk</div>
+                  </div>
+                  <input id="chkStool" type="checkbox" class="w-4 h-4 accent-[#5B8DB8] rounded" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: WARNA -->
+          <div id="tab-colors" class="tab-panel hidden space-y-5">
+            <div>
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-studio-muted mb-2.5">Tema Pakaian Cepat</h2>
+              <div id="outfitPresetGrid" class="grid grid-cols-2 gap-2"></div>
+            </div>
+
+            <div class="border-t border-studio-border pt-4 space-y-4">
+              <div class="color-row" data-key="skin" data-label="Warna Kulit"></div>
+              <div class="color-row" data-key="hair" data-label="Warna Rambut"></div>
+              <div class="color-row" data-key="shirt" data-label="Warna Baju"></div>
+              <div class="color-row" data-key="pants" data-label="Warna Celana"></div>
+              <div class="color-row" data-key="glasses" data-label="Frame Kacamata"></div>
+            </div>
+          </div>
+
+          <!-- TAB 4: LATAR & EKSPOR -->
+          <div id="tab-export" class="tab-panel hidden space-y-5">
+            <div>
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-studio-muted mb-2.5">Mode Latar Belakang</h2>
+              <div class="grid grid-cols-2 gap-2 mb-3">
+                <button id="bgModeSolid" type="button" class="py-2 px-3 rounded-xl border text-xs font-medium transition">Warna Polos</button>
+                <button id="bgModeTransparent" type="button" class="py-2 px-3 rounded-xl border text-xs font-medium transition">Transparan (PNG)</button>
+              </div>
+              <div id="bgSwatchArea" class="space-y-2.5">
+                <div class="flex flex-wrap items-center gap-2" id="bgSwatches"></div>
+                <div class="flex items-center justify-between pt-1">
+                  <span class="text-xs text-studio-muted">Warna Latar Kustom</span>
+                  <div class="flex items-center gap-2">
+                    <span id="bgHexText" class="font-mono text-xs text-studio-muted">#F6F5F1</span>
+                    <input id="bgColorPicker" type="color" value="#F6F5F1" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="border-t border-studio-border pt-4">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-studio-muted mb-2.5">Gaya Garis Tepi (Outline)</h2>
+              <div id="outlineGrid" class="grid grid-cols-3 gap-2"></div>
+            </div>
+
+            <div class="border-t border-studio-border pt-4">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-studio-muted mb-2.5">Skala Unduhan PNG</h2>
+              <div id="scaleGrid" class="grid grid-cols-4 gap-2"></div>
+            </div>
+
+            <div class="border-t border-studio-border pt-4 space-y-2">
+              <button id="btnExportChar" type="button" class="w-full py-2.5 px-4 rounded-xl bg-studio-ink hover:bg-zinc-800 text-white text-sm font-medium transition">Unduh PNG Karakter</button>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="btnExportExprSheet" type="button" class="py-2.5 px-3 rounded-xl border border-studio-border bg-white hover:bg-studio-bg text-xs font-medium text-studio-ink transition">Unduh Sheet Ekspresi</button>
+                <button id="btnExportPoseSheet" type="button" class="py-2.5 px-3 rounded-xl border border-studio-border bg-white hover:bg-studio-bg text-xs font-medium text-studio-ink transition">Unduh Sheet Pose</button>
+              </div>
+              <button id="btnCopyExport" type="button" class="w-full py-2 px-4 rounded-xl border border-studio-border bg-studio-bg hover:bg-zinc-200/70 text-xs font-medium text-studio-ink transition">Salin ke Clipboard</button>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-studio-ink text-white text-xs font-medium shadow-lg flex items-center gap-2 pointer-events-none">
+    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+    <span id="toastMsg">Berhasil</span>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. CONSTANTS, PRESETS & DEFAULT STATE
+    // =========================================================
+    const GRID = 48;
+
+    const POSES = [
+      { id: 'seated', name: 'Duduk Santai', desc: 'Duduk di stool, kaki menyilang' },
+      { id: 'standing', name: 'Berdiri', desc: 'Sikap santai seimbang' },
+      { id: 'waving', name: 'Melambai', desc: 'Tangan kanan melambai' },
+      { id: 'thinking', name: 'Berpikir', desc: 'Tangan menyentuh dagu' },
+      { id: 'peace', name: 'Peace Sign', desc: 'Pose jari V dekat wajah' },
+      { id: 'crossed', name: 'Lipat Tangan', desc: 'Lengan bersilang di dada' },
+      { id: 'walking', name: 'Berjalan', desc: 'Langkah dinamis' },
+      { id: 'laptop', name: 'Kerja / Laptop', desc: 'Memegang laptop terbuka' },
+    ];
+
+    const EXPRESSIONS = [
+      { id: 'calm', name: 'Tenang' },
+      { id: 'smile', name: 'Senyum' },
+      { id: 'laugh', name: 'Tertawa' },
+      { id: 'serious', name: 'Serius' },
+      { id: 'surprised', name: 'Terkejut' },
+      { id: 'wink', name: 'Kedip' },
+      { id: 'sleepy', name: 'Ngantuk' },
+      { id: 'confused', name: 'Bingung' },
+      { id: 'confident', name: 'Percaya Diri' },
+    ];
+
+    const HAIR_STYLES = [
+      { id: 'parted', name: 'Poni Bertekstur' },
+      { id: 'side', name: 'Belah Samping Rapi' },
+      { id: 'short', name: 'Pendek Kasual' },
+      { id: 'curly', name: 'Ikal / Keriting' },
+      { id: 'buzz', name: 'Botak / Buzz Cut' },
+    ];
+
+    const GLASSES_STYLES = [
+      { id: 'octagonal', name: 'Oktagonal Tipis' },
+      { id: 'square', name: 'Kotak Klasik' },
+      { id: 'round', name: 'Bulat Retro' },
+      { id: 'none', name: 'Tanpa Kacamata' },
+    ];
+
+    const OUTFIT_STYLES = [
+      { id: 'shirt-rolled', name: 'Kemeja Gulung' },
+      { id: 'shirt-neat', name: 'Kemeja Rapi' },
+      { id: 'tshirt', name: 'Kaos Polos' },
+      { id: 'hoodie', name: 'Hoodie Kasual' },
+    ];
+
+    const OUTLINE_STYLES = [
+      { id: 'soft', name: 'Gelap Halus' },
+      { id: 'black', name: 'Hitam Tegas' },
+      { id: 'none', name: 'Tanpa Outline' },
+    ];
+
+    const EXPORT_SCALES = [
+      { value: 4, label: '4×', px: 192 },
+      { value: 8, label: '8×', px: 384 },
+      { value: 12, label: '12×', px: 576 },
+      { value: 16, label: '16×', px: 768 },
+    ];
+
+    const COLOR_SWATCHES = {
+      skin: ['#F2CFB6', '#E4B692', '#D8A17A', '#C3875F', '#9E6844', '#72462B'],
+      hair: ['#1E1E22', '#2E231D', '#4A3327', '#6E513A', '#3B4252', '#7C8594'],
+      shirt: ['#A8CBEB', '#F4F4F5', '#1F2937', '#6B7F62', '#2B3E5E', '#D8B4A0'],
+      pants: ['#1C1C20', '#2E3440', '#4B5563', '#5C4B3B', '#1E3A5F', '#D6D3CB'],
+      glasses: ['#9CA3AF', '#18181B', '#92724B', '#64748B', '#D4D4D8', '#7C2D12'],
+    };
+
+    const BG_SWATCHES = [
+      { name: 'Putih Polos', hex: '#F6F5F1' },
+      { name: 'Krem Hangat', hex: '#EFECE3' },
+      { name: 'Abu Muda', hex: '#E5E7EB' },
+      { name: 'Biru Langit', hex: '#DCEAF7' },
+      { name: 'Hitam', hex: '#18181B' },
+    ];
+
+    const OUTFIT_PRESETS = [
+      { name: 'Kemeja Biru', shirt: '#A8CBEB', pants: '#1C1C20', outfit: 'shirt-rolled', undershirt: true },
+      { name: 'Monokrom', shirt: '#F4F4F5', pants: '#18181B', outfit: 'shirt-neat', undershirt: false },
+      { name: 'Olive Editorial', shirt: '#6B7F62', pants: '#27272A', outfit: 'tshirt', undershirt: false },
+      { name: 'Navy', shirt: '#2B3E5E', pants: '#D6D3CB', outfit: 'hoodie', undershirt: false },
+    ];
+
+    function getDefaultState() {
+      return {
+        pose: 'seated',
+        expression: 'calm',
+        hairStyle: 'parted',
+        glassesStyle: 'octagonal',
+        outfitStyle: 'shirt-rolled',
+        undershirt: true,
+        watch: true,
+        stool: true,
+        colors: {
+          skin: '#D8A17A',
+          hair: '#1E1E22',
+          shirt: '#A8CBEB',
+          pants: '#1C1C20',
+          glasses: '#9CA3AF',
+        },
+        bgMode: 'solid', // 'solid' | 'transparent'
+        bgColor: '#F6F5F1',
+        outline: 'soft', // 'soft' | 'black' | 'none'
+        flip: false,
+        showGrid: false,
+        idleAnim: true,
+        showEffects: true,
+        exportScale: 8,
+        viewMode: 'single', // 'single' | 'sheet-expressions' | 'sheet-poses'
+        activeTab: 'pose',
+      };
+    }
+
+    let state = getDefaultState();
+
+    // =========================================================
+    // 2. COLOR MATH UTILITIES
+    // =========================================================
+    function hexToRgb(hex) {
+      const clean = hex.replace('#', '');
+      const n = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16);
+      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+    }
+
+    function rgbToHex(r, g, b) {
+      const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
+      return '#' + [clamp(r), clamp(g), clamp(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+    }
+
+    function shiftColor(hex, amount) {
+      const { r, g, b } = hexToRgb(hex);
+      return rgbToHex(r + amount, g + amount, b + amount);
+    }
+
+    function deriveShades(baseHex) {
+      return {
+        base: baseHex,
+        shadow: shiftColor(baseHex, -30),
+        deep: shiftColor(baseHex, -52),
+        light: shiftColor(baseHex, 28),
+      };
+    }
+
+    function getOutlineColor(outlineMode) {
+      if (outlineMode === 'black') return '#111114';
+      return '#232024'; // soft tinted dark
+    }
+
+    // =========================================================
+    // 3. PIXEL BUFFER & DRAWING HELPERS (48×48 INTEGER GRID)
+    // =========================================================
+    function createBuffer(w = GRID, h = GRID) {
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      return {
+        canvas,
+        ctx,
+        px(x, y, color) {
+          if (!color) return;
+          ctx.fillStyle = color;
+          ctx.fillRect(Math.floor(x), Math.floor(y), 1, 1);
+        },
+        rect(x, y, rw, rh, color) {
+          if (!color) return;
+          ctx.fillStyle = color;
+          ctx.fillRect(Math.floor(x), Math.floor(y), Math.floor(rw), Math.floor(rh));
+        },
+        line(x0, y0, x1, y1, color) {
+          x0 = Math.round(x0); y0 = Math.round(y0);
+          x1 = Math.round(x1); y1 = Math.round(y1);
+          const dx = Math.abs(x1 - x0), dy = Math.abs(y1 - y0);
+          const sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
+          let err = dx - dy;
+          while (true) {
+            this.px(x0, y0, color);
+            if (x0 === x1 && y0 === y1) break;
+            const e2 = 2 * err;
+            if (e2 > -dy) { err -= dy; x0 += sx; }
+            if (e2 < dx) { err += dx; y0 += sy; }
+          }
+        },
+        oval(cx, cy, rx, ry, color) {
+          ctx.fillStyle = color;
+          for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++) {
+            for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) {
+              const nx = (x - cx) / rx;
+              const ny = (y - cy) / ry;
+              if (nx * nx + ny * ny <= 1) {
+                ctx.fillRect(x, y, 1, 1);
+              }
+            }
+          }
+        },
+        shadedRect(x, y, rw, rh, shades, dir = 'left') {
+          this.rect(x, y, rw, rh, shades.base);
+          if (dir === 'left') {
+            this.rect(x + rw - 1, y, 1, rh, shades.shadow);
+          } else if (dir === 'both') {
+            this.rect(x, y, 1, rh, shades.light);
+            this.rect(x + rw - 1, y, 1, rh, shades.shadow);
+          }
+        }
+      };
+    }
+
+    function applyOutlinePass(spriteCanvas, outlineColor) {
+      const w = spriteCanvas.width, h = spriteCanvas.height;
+      const out = document.createElement('canvas');
+      out.width = w; out.height = h;
+      const octx = out.getContext('2d');
+      octx.imageSmoothingEnabled = false;
+
+      const sctx = spriteCanvas.getContext('2d');
+      const data = sctx.getImageData(0, 0, w, h).data;
+      const isOpaque = (x, y) => {
+        if (x < 0 || y < 0 || x >= w || y >= h) return false;
+        return data[(y * w + x) * 4 + 3] > 20;
+      };
+
+      octx.fillStyle = outlineColor;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          if (!isOpaque(x, y)) {
+            if (isOpaque(x - 1, y) || isOpaque(x + 1, y) || isOpaque(x, y - 1) || isOpaque(x, y + 1)) {
+              octx.fillRect(x, y, 1, 1);
+            }
+          }
+        }
+      }
+      octx.drawImage(spriteCanvas, 0, 0);
+      return out;
+    }
+
+    // =========================================================
+    // 4. CHARACTER LAYERED RENDER ENGINE
+    // =========================================================
+    function renderCharacterSprite(cfg, opts = {}) {
+      const bobY = opts.bobY || 0;
+      const blink = !!opts.blink;
+      const pose = opts.pose || cfg.pose;
+      const expr = opts.expression || cfg.expression;
+      const showBg = opts.showBg !== undefined ? opts.showBg : true;
+
+      const skin = deriveShades(cfg.colors.skin);
+      const hair = deriveShades(cfg.colors.hair);
+      const shirt = deriveShades(cfg.colors.shirt);
+      const pants = deriveShades(cfg.colors.pants);
+      const glasses = deriveShades(cfg.colors.glasses);
+      const watchColor = '#202328';
+      const watchHi = '#4B5563';
+      const stoolTop = '#4E392C';
+      const stoolLeg = '#38281E';
+      const whiteShirt = '#F4F4F5';
+      const sockDark = '#27272A';
+      const shoeDark = '#18181B';
+      const browColor = shiftColor(cfg.colors.hair, -8);
+
+      const finalCanvas = document.createElement('canvas');
+      finalCanvas.width = GRID;
+      finalCanvas.height = GRID;
+      const fctx = finalCanvas.getContext('2d');
+      fctx.imageSmoothingEnabled = false;
+
+      // Layer 1: Background
+      if (showBg && cfg.bgMode === 'solid') {
+        fctx.fillStyle = cfg.bgColor;
+        fctx.fillRect(0, 0, GRID, GRID);
+      }
+
+      // Layer 2: Ground Shadow & Stool (outside character outline pass)
+      const bgSprite = createBuffer();
+      if (pose === 'seated') {
+        bgSprite.oval(24, 44, 12, 2, 'rgba(0,0,0,0.09)');
+        if (cfg.stool) {
+          bgSprite.rect(14, 38, 17, 3, stoolTop);
+          bgSprite.rect(14, 38, 17, 1, shiftColor(stoolTop, 18));
+          bgSprite.rect(15, 41, 2, 4, stoolLeg);
+          bgSprite.rect(28, 41, 2, 4, stoolLeg);
+          bgSprite.rect(16, 42, 13, 1, stoolLeg);
+        }
+      } else {
+        bgSprite.oval(24, 44, 9, 2, 'rgba(0,0,0,0.08)');
+      }
+
+      // Build character layers onto sprite buffer
+      const buf = createBuffer();
+      const hy = 6 + bobY;   // head top offset
+      const ty = 21 + bobY;  // torso top offset
+      const lean = pose === 'walking' ? 1 : 0;
+
+      // Layer 3: Back Hair & Ears
+      if (cfg.hairStyle !== 'buzz') {
+        buf.rect(16, hy + 2, 16, 12, hair.deep);
+        buf.rect(15, hy + 5, 2, 7, hair.deep);
+        buf.rect(31, hy + 5, 2, 7, hair.deep);
+      }
+      // Ears
+      buf.rect(15, hy + 8, 2, 4, skin.shadow);
+      buf.px(16, hy + 9, skin.base);
+      buf.rect(31, hy + 8, 2, 4, skin.shadow);
+      buf.px(31, hy + 9, skin.base);
+
+      // Layer 4: Legs & Trousers (pose-specific)
+      if (pose === 'seated') {
+        // Seated base hips
+        buf.rect(16, 33 + bobY, 16, 6, pants.base);
+        buf.rect(16, 37 + bobY, 15, 2, pants.shadow);
+        // Crossed leg across lap (from right side sweeping left/down)
+        buf.rect(18, 32 + bobY, 12, 5, pants.base);
+        buf.rect(17, 33 + bobY, 2, 5, pants.shadow);
+        buf.rect(19, 32 + bobY, 9, 1, pants.light);
+        // Elevated shin stretching right-down
+        buf.rect(25, 34 + bobY, 9, 5, pants.base);
+        buf.rect(27, 37 + bobY, 9, 4, pants.shadow);
+        buf.rect(34, 38 + bobY, 3, 4, sockDark);
+        // Supporting leg behind
+        buf.rect(17, 38 + bobY, 5, 5, pants.deep);
+        buf.rect(17, 42 + bobY, 5, 2, shoeDark);
+      } else if (pose === 'walking') {
+        // Dynamic walking stride
+        buf.rect(17, 34, 5, 8, pants.shadow);
+        buf.rect(15, 41, 6, 3, shoeDark);
+        buf.rect(25, 34, 6, 7, pants.base);
+        buf.rect(27, 40, 6, 3, shoeDark);
+        buf.rect(24, 34, 2, 4, pants.light);
+      } else {
+        // Standing balanced legs
+        buf.rect(18, 34, 5, 8, pants.base);
+        buf.rect(22, 34, 1, 8, pants.shadow);
+        buf.rect(25, 34, 5, 8, pants.base);
+        buf.rect(29, 34, 1, 8, pants.shadow);
+        // Shoes
+        buf.rect(17, 42, 6, 2, shoeDark);
+        buf.rect(25, 42, 6, 2, shoeDark);
+        buf.px(18, 42, sockDark);
+        buf.px(26, 42, sockDark);
+      }
+
+      // Layer 5: Torso & Shirt Details
+      const tx = 16 + lean;
+      buf.rect(tx, ty, 16, 13, shirt.base);
+      // Soft side shading
+      buf.rect(tx, ty, 1, 13, shirt.light);
+      buf.rect(tx + 15, ty, 1, 13, shirt.shadow);
+      buf.rect(tx, ty + 11, 16, 2, shirt.shadow);
+      // Fabric fold highlights
+      buf.rect(tx + 3, ty + 6, 1, 4, shirt.light);
+      buf.rect(tx + 11, ty + 5, 1, 5, shirt.shadow);
+
+      if (cfg.outfitStyle === 'shirt-rolled' || cfg.outfitStyle === 'shirt-neat') {
+        // Collar
+        buf.rect(tx + 3, ty - 1, 4, 3, shirt.light);
+        buf.rect(tx + 9, ty - 1, 4, 3, shirt.light);
+        buf.px(tx + 4, ty + 1, shirt.shadow);
+        buf.px(tx + 11, ty + 1, shirt.shadow);
+        // Inner white t-shirt neckline
+        if (cfg.undershirt) {
+          buf.rect(tx + 6, ty - 1, 4, 2, whiteShirt);
+          buf.rect(tx + 7, ty + 1, 2, 1, whiteShirt);
+        } else {
+          buf.rect(tx + 6, ty - 1, 4, 2, skin.shadow);
+        }
+        // Central placket & tiny buttons
+        buf.rect(tx + 7, ty + 2, 2, 11, shirt.light);
+        buf.px(tx + 8, ty + 4, '#5B7A96');
+        buf.px(tx + 8, ty + 7, '#5B7A96');
+        buf.px(tx + 8, ty + 10, '#5B7A96');
+      } else if (cfg.outfitStyle === 'hoodie') {
+        // Hoodie neckline & drawstrings
+        buf.rect(tx + 3, ty - 1, 10, 3, shirt.shadow);
+        buf.rect(tx + 5, ty, 6, 2, shirt.deep);
+        buf.rect(tx + 5, ty + 2, 1, 5, whiteShirt);
+        buf.rect(tx + 10, ty + 2, 1, 5, whiteShirt);
+        // Front pocket
+        buf.rect(tx + 3, ty + 8, 10, 4, shirt.shadow);
+        buf.rect(tx + 4, ty + 9, 8, 2, shirt.base);
+      } else {
+        // T-shirt crew neck
+        buf.rect(tx + 5, ty - 1, 6, 2, shirt.shadow);
+        if (cfg.undershirt) buf.rect(tx + 6, ty, 4, 1, whiteShirt);
+      }
+
+      // Layer 6: Neck & Head Shape
+      buf.rect(21 + lean, hy + 12, 6, 4, skin.shadow);
+      buf.rect(22 + lean, hy + 13, 4, 2, skin.base);
+      // Head oval-ish portrait shape
+      buf.rect(17, hy + 3, 14, 11, skin.base);
+      buf.rect(18, hy + 14, 12, 1, skin.base);
+      buf.rect(19, hy + 15, 10, 1, skin.shadow);
+      // Cheek & jaw shadow
+      buf.rect(17, hy + 11, 2, 3, skin.shadow);
+      buf.rect(29, hy + 11, 2, 3, skin.shadow);
+      buf.rect(20, hy + 14, 8, 1, skin.shadow);
+
+      // Layer 7: Arms, Hands & Watch (Pose-specific, aligned to shoulders)
+      const sleeveLen = (cfg.outfitStyle === 'shirt-rolled' || cfg.outfitStyle === 'tshirt') ? 5 : 9;
+      if (pose === 'seated') {
+        // Left & right upper arms down beside torso
+        buf.rect(12, ty + 1, 4, sleeveLen, shirt.base);
+        buf.rect(12, ty + sleeveLen, 4, 1, shirt.light);
+        buf.rect(32, ty + 1, 4, sleeveLen, shirt.base);
+        buf.rect(32, ty + sleeveLen, 4, 1, shirt.shadow);
+        // Forearms & hands resting near hips/thighs
+        buf.rect(12, ty + sleeveLen + 1, 4, 4, skin.base);
+        buf.rect(13, ty + sleeveLen + 5, 4, 3, skin.shadow);
+        buf.rect(32, ty + sleeveLen + 1, 4, 4, skin.base);
+        buf.rect(31, ty + sleeveLen + 5, 4, 3, skin.shadow);
+        // Chunky black wristwatch on viewer's right (character's left wrist)
+        if (cfg.watch) {
+          buf.rect(32, ty + sleeveLen + 3, 4, 2, watchColor);
+          buf.px(33, ty + sleeveLen + 3, watchHi);
+        }
+      } else if (pose === 'standing') {
+        buf.rect(12, ty + 1, 4, sleeveLen, shirt.base);
+        buf.rect(12, ty + sleeveLen, 4, 1, shirt.light);
+        buf.rect(32, ty + 1, 4, sleeveLen, shirt.base);
+        buf.rect(32, ty + sleeveLen, 4, 1, shirt.shadow);
+        buf.rect(12, ty + sleeveLen + 1, 4, 12 - sleeveLen, skin.base);
+        buf.rect(32, ty + sleeveLen + 1, 4, 12 - sleeveLen, skin.base);
+        if (cfg.watch) {
+          buf.rect(32, ty + 10, 4, 2, watchColor);
+          buf.px(33, ty + 10, watchHi);
+        }
+      } else if (pose === 'waving') {
+        // Right arm raised waving (viewer's left)
+        buf.rect(10, ty - 2, 5, 5, shirt.base);
+        buf.rect(8, ty - 7, 4, 6, skin.base);
+        buf.rect(7, ty - 9, 5, 3, skin.light);
+        // Left arm relaxed
+        buf.rect(32, ty + 1, 4, sleeveLen, shirt.base);
+        buf.rect(32, ty + sleeveLen + 1, 4, 12 - sleeveLen, skin.base);
+        if (cfg.watch) {
+          buf.rect(32, ty + 10, 4, 2, watchColor);
+          buf.px(33, ty + 10, watchHi);
+        }
+      } else if (pose === 'thinking') {
+        // Left arm across torso
+        buf.rect(12, ty + 1, 4, 6, shirt.base);
+        buf.rect(12, ty + 7, 10, 3, skin.base);
+        // Right hand lifted near chin
+        buf.rect(32, ty + 1, 4, 6, shirt.base);
+        buf.rect(28, ty - 3, 4, 7, skin.base);
+        buf.rect(25, ty - 4, 4, 3, skin.light);
+        if (cfg.watch) {
+          buf.rect(29, ty + 1, 3, 2, watchColor);
+        }
+      } else if (pose === 'peace') {
+        // Left arm down
+        buf.rect(12, ty + 1, 4, sleeveLen, shirt.base);
+        buf.rect(12, ty + sleeveLen + 1, 4, 12 - sleeveLen, skin.base);
+        // Right arm lifted near cheek with V peace fingers
+        buf.rect(32, ty + 1, 4, 5, shirt.base);
+        buf.rect(33, ty - 4, 3, 6, skin.base);
+        buf.rect(32, ty - 6, 4, 3, skin.light);
+        buf.px(32, ty - 8, skin.light); // finger 1
+        buf.px(35, ty - 8, skin.light); // finger 2
+        if (cfg.watch) {
+          buf.rect(33, ty - 1, 3, 2, watchColor);
+        }
+      } else if (pose === 'crossed') {
+        // Shoulders & crossed forearms across chest
+        buf.rect(12, ty + 1, 4, 5, shirt.base);
+        buf.rect(32, ty + 1, 4, 5, shirt.base);
+        buf.rect(13, ty + 4, 22, 4, shirt.light);
+        buf.rect(15, ty + 6, 18, 2, skin.base);
+        buf.rect(14, ty + 5, 4, 3, skin.shadow);
+        if (cfg.watch) {
+          buf.rect(26, ty + 5, 3, 3, watchColor);
+          buf.px(27, ty + 5, watchHi);
+        }
+      } else if (pose === 'walking') {
+        // Swinging arms
+        buf.rect(12, ty + 2, 4, 5, shirt.base);
+        buf.rect(11, ty + 7, 4, 6, skin.base);
+        buf.rect(33, ty, 4, 5, shirt.base);
+        buf.rect(34, ty + 5, 4, 6, skin.base);
+        if (cfg.watch) {
+          buf.rect(34, ty + 8, 4, 2, watchColor);
+        }
+      } else if (pose === 'laptop') {
+        // Arms holding laptop
+        buf.rect(12, ty + 1, 4, 6, shirt.base);
+        buf.rect(32, ty + 1, 4, 6, shirt.base);
+        // Sleek open laptop
+        buf.rect(15, ty + 3, 18, 8, '#374151');
+        buf.rect(16, ty + 4, 16, 6, '#1F2937');
+        buf.rect(23, ty + 6, 2, 2, '#60A5FA'); // subtle screen glow logo
+        buf.rect(13, ty + 11, 22, 2, '#4B5563'); // base keyboard edge
+        // Hands on side
+        buf.rect(13, ty + 8, 3, 3, skin.base);
+        buf.rect(32, ty + 8, 3, 3, skin.base);
+        if (cfg.watch) {
+          buf.rect(32, ty + 9, 3, 2, watchColor);
+        }
+      }
+
+      // Layer 8: Expression Layer (eyes, brows, nose, mouth, blush)
+      const ey = hy + 9;
+      // Nose pixel hint
+      buf.px(23, hy + 11, skin.shadow);
+      buf.px(24, hy + 11, skin.light);
+
+      // Eyebrows & Eyes helper
+      const drawBrows = (lOff = 0, rOff = 0) => {
+        buf.rect(19, ey - 3 + lOff, 4, 1, browColor);
+        buf.rect(25, ey - 3 + rOff, 4, 1, browColor);
+      };
+      const drawEye = (x, style) => {
+        if (style === 'closed' || blink) {
+          buf.rect(x, ey, 3, 1, '#18181B');
+        } else if (style === 'arc') {
+          buf.px(x, ey + 1, '#18181B');
+          buf.px(x + 1, ey, '#18181B');
+          buf.px(x + 2, ey + 1, '#18181B');
+        } else if (style === 'wide') {
+          buf.rect(x, ey - 1, 3, 3, '#FFFFFF');
+          buf.rect(x + 1, ey - 1, 1, 3, '#18181B');
+          buf.px(x + 1, ey - 1, '#FFFFFF');
+        } else if (style === 'half') {
+          buf.rect(x, ey, 3, 1, '#18181B');
+          buf.rect(x + 1, ey + 1, 1, 1, '#18181B');
+        } else {
+          buf.rect(x, ey - 1, 3, 2, '#18181B');
+          buf.px(x, ey - 1, '#FFFFFF'); // crisp catchlight
+        }
+      };
+
+      const mouthY = hy + 13;
+      if (expr === 'calm') {
+        drawBrows(0, 0);
+        drawEye(20, 'open'); drawEye(25, 'open');
+        buf.rect(22, mouthY, 4, 1, skin.deep);
+      } else if (expr === 'smile') {
+        drawBrows(0, 0);
+        drawEye(20, 'open'); drawEye(25, 'open');
+        buf.px(21, mouthY - 1, skin.deep);
+        buf.rect(22, mouthY, 4, 1, skin.deep);
+        buf.px(26, mouthY - 1, skin.deep);
+        buf.px(19, ey + 2, '#E5989B');
+        buf.px(28, ey + 2, '#E5989B');
+      } else if (expr === 'laugh') {
+        drawBrows(-1, -1);
+        drawEye(20, 'arc'); drawEye(25, 'arc');
+        buf.rect(22, mouthY - 1, 4, 2, '#7F1D1D');
+        buf.rect(22, mouthY - 1, 4, 1, '#FFFFFF');
+        buf.px(19, ey + 2, '#E5989B');
+        buf.px(28, ey + 2, '#E5989B');
+      } else if (expr === 'serious') {
+        drawBrows(1, 1);
+        drawEye(20, 'half'); drawEye(25, 'half');
+        buf.rect(22, mouthY, 4, 1, '#27272A');
+      } else if (expr === 'surprised') {
+        drawBrows(-1, -1);
+        drawEye(20, 'wide'); drawEye(25, 'wide');
+        buf.rect(23, mouthY - 1, 2, 2, '#7F1D1D');
+      } else if (expr === 'wink') {
+        drawBrows(0, -1);
+        drawEye(20, 'open'); drawEye(25, 'closed');
+        buf.rect(22, mouthY, 3, 1, skin.deep);
+        buf.px(25, mouthY - 1, skin.deep);
+      } else if (expr === 'sleepy') {
+        drawBrows(1, 1);
+        drawEye(20, 'half'); drawEye(25, 'half');
+        buf.rect(23, mouthY, 2, 1, skin.deep);
+      } else if (expr === 'confused') {
+        drawBrows(-1, 1);
+        drawEye(20, 'open'); drawEye(25, 'open');
+        buf.px(22, mouthY, skin.deep);
+        buf.px(23, mouthY - 1, skin.deep);
+        buf.px(24, mouthY, skin.deep);
+        buf.px(25, mouthY - 1, skin.deep);
+      } else if (expr === 'confident') {
+        drawBrows(0, -1);
+        drawEye(20, 'half'); drawEye(25, 'half');
+        buf.rect(22, mouthY, 3, 1, skin.deep);
+        buf.px(25, mouthY - 1, skin.deep);
+      }
+
+      // Layer 9: Glasses Layer (centered over eyes)
+      if (cfg.glassesStyle !== 'none') {
+        const gCol = glasses.base;
+        const gHi = glasses.light;
+        if (cfg.glassesStyle === 'octagonal' || cfg.glassesStyle === 'round') {
+          // Left lens frame
+          buf.rect(19, ey - 2, 4, 1, gCol);
+          buf.rect(19, ey + 2, 4, 1, gCol);
+          buf.rect(18, ey - 1, 1, 3, gCol);
+          buf.rect(23, ey - 1, 1, 3, gCol);
+          // Right lens frame
+          buf.rect(25, ey - 2, 4, 1, gCol);
+          buf.rect(25, ey + 2, 4, 1, gCol);
+          buf.rect(24, ey - 1, 1, 3, gCol);
+          buf.rect(29, ey - 1, 1, 3, gCol);
+          // Nose bridge & temple arms
+          buf.px(24, ey - 1, gCol);
+          buf.px(17, ey - 1, gCol);
+          buf.px(30, ey - 1, gCol);
+          // Subtle lens sheen pixel
+          buf.px(19, ey - 1, gHi);
+          buf.px(25, ey - 1, gHi);
+        } else if (cfg.glassesStyle === 'square') {
+          buf.rect(18, ey - 2, 6, 1, gCol);
+          buf.rect(18, ey + 2, 6, 1, gCol);
+          buf.rect(18, ey - 2, 1, 5, gCol);
+          buf.rect(23, ey - 2, 1, 5, gCol);
+
+          buf.rect(24, ey - 2, 6, 1, gCol);
+          buf.rect(24, ey + 2, 6, 1, gCol);
+          buf.rect(24, ey - 2, 1, 5, gCol);
+          buf.rect(29, ey - 2, 1, 5, gCol);
+        }
+      }
+
+      // Layer 10: Front Hair & Bangs
+      if (cfg.hairStyle === 'parted') {
+        buf.rect(16, hy, 16, 4, hair.base);
+        buf.rect(18, hy - 1, 12, 2, hair.base);
+        buf.rect(16, hy + 3, 4, 4, hair.base);
+        buf.rect(28, hy + 3, 4, 4, hair.base);
+        // Wavy parted bangs
+        buf.rect(19, hy + 3, 3, 3, hair.base);
+        buf.rect(25, hy + 3, 3, 3, hair.base);
+        buf.px(22, hy + 4, hair.shadow);
+        buf.px(24, hy + 4, hair.shadow);
+        // Highlight pixels across crown
+        buf.rect(19, hy + 1, 3, 1, hair.light);
+        buf.rect(25, hy + 1, 3, 1, hair.light);
+      } else if (cfg.hairStyle === 'side') {
+        buf.rect(16, hy, 16, 4, hair.base);
+        buf.rect(18, hy - 1, 12, 1, hair.base);
+        buf.rect(16, hy + 3, 10, 3, hair.base);
+        buf.rect(27, hy + 3, 5, 2, hair.shadow);
+        buf.rect(19, hy + 1, 5, 1, hair.light);
+      } else if (cfg.hairStyle === 'short') {
+        buf.rect(17, hy, 14, 4, hair.base);
+        buf.rect(16, hy + 2, 16, 2, hair.base);
+        buf.rect(20, hy + 1, 4, 1, hair.light);
+      } else if (cfg.hairStyle === 'curly') {
+        buf.oval(24, hy + 2, 9, 4, hair.base);
+        buf.oval(17, hy + 4, 2, 3, hair.shadow);
+        buf.oval(31, hy + 4, 2, 3, hair.shadow);
+        buf.px(20, hy, hair.light);
+        buf.px(25, hy - 1, hair.light);
+        buf.px(28, hy + 1, hair.light);
+      } else if (cfg.hairStyle === 'buzz') {
+        buf.rect(17, hy + 2, 14, 3, hair.shadow);
+        buf.rect(18, hy + 1, 12, 1, hair.shadow);
+      }
+
+      // Apply 4-connected outline pass
+      let outlined = buf.canvas;
+      if (cfg.outline !== 'none') {
+        outlined = applyOutlinePass(buf.canvas, getOutlineColor(cfg.outline));
+      }
+
+      // Composite shadow/stool + character (with optional horizontal flip)
+      fctx.save();
+      if (cfg.flip) {
+        fctx.translate(GRID, 0);
+        fctx.scale(-1, 1);
+      }
+      fctx.drawImage(bgSprite.canvas, 0, 0);
+      fctx.drawImage(outlined, 0, 0);
+      fctx.restore();
+
+      // Optional Emotion Effects (not flipped so text like '?' / 'zzz' stays readable)
+      if (cfg.showEffects) {
+        if (pose === 'waving') {
+          fctx.fillStyle = '#5B8DB8';
+          fctx.fillRect(cfg.flip ? 41 : 4, hy + 8, 1, 3);
+          fctx.fillRect(cfg.flip ? 43 : 2, hy + 9, 1, 2);
+        }
+        if (expr === 'confused') {
+          fctx.fillStyle = '#5B8DB8';
+          fctx.fillRect(35, hy + 1, 3, 1);
+          fctx.fillRect(37, hy + 2, 1, 2);
+          fctx.fillRect(36, hy + 3, 1, 2);
+          fctx.fillRect(36, hy + 6, 1, 1);
+        } else if (expr === 'sleepy') {
+          fctx.fillStyle = '#71717A';
+          fctx.fillRect(34, hy + 2, 3, 1);
+          fctx.fillRect(35, hy + 3, 1, 1);
+          fctx.fillRect(34, hy + 4, 3, 1);
+          fctx.fillRect(38, hy - 1, 2, 1);
+          fctx.fillRect(38, hy, 2, 1);
+        } else if (expr === 'surprised') {
+          fctx.fillStyle = '#D97706';
+          fctx.fillRect(35, hy + 1, 1, 4);
+          fctx.fillRect(35, hy + 6, 1, 1);
+        } else if (expr === 'laugh') {
+          fctx.fillStyle = '#5B8DB8';
+          fctx.fillRect(36, hy + 2, 1, 3);
+          fctx.fillRect(35, hy + 3, 3, 1);
+        }
+      }
+
+      return finalCanvas;
+    }
+
+    // =========================================================
+    // 5. DISPLAY CANVAS & ANIMATION LOOP
+    // =========================================================
+    const mainCanvas = document.getElementById('mainCanvas');
+    const mainCtx = mainCanvas.getContext('2d');
+    const sheetCanvas = document.getElementById('sheetCanvas');
+    const sheetCtx = sheetCanvas.getContext('2d');
+
+    let animTime = 0;
+    let lastTick = 0;
+    let sheetHitboxes = [];
+
+    function drawSingleFrame(bobY = 0, blink = false) {
+      const displaySize = 480;
+      if (mainCanvas.width !== displaySize || mainCanvas.height !== displaySize) {
+        mainCanvas.width = displaySize;
+        mainCanvas.height = displaySize;
+      }
+      mainCtx.imageSmoothingEnabled = false;
+      mainCtx.clearRect(0, 0, displaySize, displaySize);
+
+      const frameEl = document.getElementById('canvasFrame');
+      if (state.bgMode === 'transparent') {
+        frameEl.classList.add('checkerboard');
+      } else {
+        frameEl.classList.remove('checkerboard');
+      }
+
+      const sprite = renderCharacterSprite(state, { bobY, blink, showBg: true });
+      mainCtx.drawImage(sprite, 0, 0, displaySize, displaySize);
+
+      // Optional Pixel Grid Overlay
+      if (state.showGrid) {
+        const step = displaySize / GRID;
+        mainCtx.strokeStyle = 'rgba(24, 24, 27, 0.08)';
+        mainCtx.lineWidth = 1;
+        mainCtx.beginPath();
+        for (let i = 1; i < GRID; i++) {
+          const p = Math.round(i * step) + 0.5;
+          mainCtx.moveTo(p, 0); mainCtx.lineTo(p, displaySize);
+          mainCtx.moveTo(0, p); mainCtx.lineTo(displaySize, p);
+        }
+        mainCtx.stroke();
+      }
+    }
+
+    function buildSheetCanvas(mode, scale = 3) {
+      const isExpr = mode === 'sheet-expressions';
+      const items = isExpr ? EXPRESSIONS : POSES;
+      const cols = isExpr ? 3 : 4;
+      const rows = isExpr ? 3 : 2;
+      const cellW = GRID * scale;
+      const labelH = Math.round(18 * (scale / 3));
+      const pad = Math.round(12 * (scale / 3));
+      const totalW = cols * cellW + (cols + 1) * pad;
+      const totalH = rows * (cellW + labelH) + (rows + 1) * pad;
+
+      const c = document.createElement('canvas');
+      c.width = totalW;
+      c.height = totalH;
+      const ctx = c.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+
+      if (state.bgMode === 'solid') {
+        ctx.fillStyle = '#F7F6F2';
+        ctx.fillRect(0, 0, totalW, totalH);
+      }
+
+      const boxes = [];
+      items.forEach((item, idx) => {
+        const col = idx % cols;
+        const row = Math.floor(idx / cols);
+        const x = pad + col * (cellW + pad);
+        const y = pad + row * (cellW + labelH + pad);
+
+        // Tile background
+        if (state.bgMode === 'solid') {
+          ctx.fillStyle = state.bgColor;
+          ctx.fillRect(x, y, cellW, cellW);
+        }
+
+        const sprite = renderCharacterSprite(state, {
+          pose: isExpr ? state.pose : item.id,
+          expression: isExpr ? item.id : state.expression,
+          showBg: false,
+        });
+        ctx.drawImage(sprite, x, y, cellW, cellW);
+
+        // Active selection border
+        const isActive = isExpr ? state.expression === item.id : state.pose === item.id;
+        ctx.strokeStyle = isActive ? '#5B8DB8' : '#E4E2DC';
+        ctx.lineWidth = isActive ? Math.max(2, scale * 0.8) : 1;
+        ctx.strokeRect(x, y, cellW, cellW);
+
+        // Label underneath
+        ctx.fillStyle = isActive ? '#18181B' : '#71717A';
+        ctx.font = `${isActive ? '600' : '500'} ${Math.round(11 * (scale / 3))}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(item.name, x + cellW / 2, y + cellW + labelH - Math.round(5 * (scale / 3)));
+
+        boxes.push({ id: item.id, x, y, w: cellW, h: cellW + labelH });
+      });
+
+      return { canvas: c, boxes };
+    }
+
+    function renderActiveView() {
+      const singleEl = document.getElementById('singleContainer');
+      const sheetEl = document.getElementById('sheetContainer');
+      if (state.viewMode === 'single') {
+        singleEl.classList.remove('hidden');
+        sheetEl.classList.add('hidden');
+        drawSingleFrame(0, false);
+      } else {
+        singleEl.classList.add('hidden');
+        sheetEl.classList.remove('hidden');
+        const { canvas, boxes } = buildSheetCanvas(state.viewMode, 3);
+        sheetCanvas.width = canvas.width;
+        sheetCanvas.height = canvas.height;
+        sheetCtx.imageSmoothingEnabled = false;
+        sheetCtx.clearRect(0, 0, canvas.width, canvas.height);
+        sheetCtx.drawImage(canvas, 0, 0);
+        sheetHitboxes = boxes;
+      }
+      updateReadouts();
+    }
+
+    function updateReadouts() {
+      const pObj = POSES.find(p => p.id === state.pose);
+      const eObj = EXPRESSIONS.find(e => e.id === state.expression);
+      document.getElementById('activePoseLabel').textContent = pObj ? pObj.name : '';
+      document.getElementById('activeExprLabel').textContent = eObj ? eObj.name : '';
+      document.getElementById('statusText').textContent = `48×48 px · Ekspor ${state.exportScale}× (${GRID * state.exportScale}px)`;
+    }
+
+    function animationLoop(ts) {
+      if (state.viewMode === 'single' && state.idleAnim) {
+        if (ts - lastTick > 100) {
+          animTime += 100;
+          const bobY = (Math.floor(animTime / 700) % 2 === 1) ? 1 : 0;
+          const blinkCycle = animTime % 4200;
+          const blink = blinkCycle > 4000;
+          drawSingleFrame(bobY, blink);
+          lastTick = ts;
+        }
+      }
+      requestAnimationFrame(animationLoop);
+    }
+
+    // =========================================================
+    // 6. EXPORT & TOAST UTILITIES
+    // =========================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.remove('toast-enter');
+      void el.offsetWidth;
+      el.classList.add('toast-enter');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function downloadCanvas(canvas, filename) {
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function exportCharacterPNG() {
+      const size = GRID * state.exportScale;
+      const out = document.createElement('canvas');
+      out.width = size; out.height = size;
+      const ctx = out.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      const sprite = renderCharacterSprite(state, { bobY: 0, blink: false, showBg: true });
+      ctx.drawImage(sprite, 0, 0, size, size);
+      downloadCanvas(out, `pixel-character-${state.pose}-${state.expression}-${size}px.png`);
+      showToast('PNG berhasil diunduh');
+    }
+
+    function exportSheetPNG(mode) {
+      const { canvas } = buildSheetCanvas(mode, Math.max(3, Math.floor(state.exportScale / 2)));
+      const label = mode === 'sheet-expressions' ? 'sheet-ekspresi' : 'sheet-pose';
+      downloadCanvas(canvas, `pixel-character-${label}.png`);
+      showToast('Sprite sheet berhasil diunduh');
+    }
+
+    function copyCharacterPNG() {
+      const size = GRID * state.exportScale;
+      const out = document.createElement('canvas');
+      out.width = size; out.height = size;
+      const ctx = out.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      const sprite = renderCharacterSprite(state, { bobY: 0, blink: false, showBg: true });
+      ctx.drawImage(sprite, 0, 0, size, size);
+
+      if (navigator.clipboard && window.ClipboardItem) {
+        out.toBlob(blob => {
+          if (!blob) { showToast('Gagal menyalin gambar'); return; }
+          navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+            .then(() => showToast('Gambar disalin ke clipboard'))
+            .catch(() => showToast('Browser membatasi salin gambar'));
+        }, 'image/png');
+      } else {
+        showToast('Fitur salin PNG tidak didukung browser ini');
+      }
+    }
+
+    // =========================================================
+    // 7. UI BINDINGS & BUILDERS
+    // =========================================================
+    function buildSelectableGrid(containerId, items, activeVal, onSelect, colsClass = '') {
+      const el = document.getElementById(containerId);
+      el.innerHTML = '';
+      items.forEach(item => {
+        const active = item.id === activeVal || item.value === activeVal;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `px-2.5 py-2 rounded-xl border text-left transition ${colsClass} ` +
+          (active
+            ? 'border-studio-accent bg-[#5B8DB8]/10 text-studio-ink font-semibold shadow-2xs'
+            : 'border-studio-border bg-white hover:bg-studio-bg text-studio-ink font-medium');
+        btn.innerHTML = `<div class="text-xs leading-tight">${item.name || item.label}</div>` +
+          (item.px ? `<div class="font-mono text-[10px] text-studio-muted mt-0.5">${item.px}px</div>` : '');
+        btn.addEventListener('click', () => onSelect(item.id !== undefined ? item.id : item.value));
+        el.appendChild(btn);
+      });
+    }
+
+    function buildColorControls() {
+      document.querySelectorAll('.color-row').forEach(row => {
+        const key = row.dataset.key;
+        const label = row.dataset.label;
+        const val = state.colors[key];
+        row.innerHTML = `
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-semibold text-studio-ink">${label}</span>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[11px] text-studio-muted">${val.toUpperCase()}</span>
+              <input type="color" value="${val}" data-color-key="${key}" />
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            ${COLOR_SWATCHES[key].map(hex => `
+              <button type="button" data-swatch-key="${key}" data-hex="${hex}"
+                class="w-7 h-7 rounded-lg border transition ${val.toLowerCase() === hex.toLowerCase() ? 'ring-2 ring-studio-accent border-white scale-105' : 'border-studio-border hover:scale-105'}"
+                style="background-color:${hex}" title="${hex}"></button>
+            `).join('')}
+          </div>
+        `;
+      });
+
+      document.querySelectorAll('input[data-color-key]').forEach(inp => {
+        inp.addEventListener('input', e => {
+          state.colors[e.target.dataset.colorKey] = e.target.value;
+          buildColorControls();
+          renderActiveView();
+        });
+      });
+
+      document.querySelectorAll('button[data-swatch-key]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.colors[btn.dataset.swatchKey] = btn.dataset.hex;
+          buildColorControls();
+          renderActiveView();
+        });
+      });
+    }
+
+    function buildOutfitPresets() {
+      const el = document.getElementById('outfitPresetGrid');
+      el.innerHTML = '';
+      OUTFIT_PRESETS.forEach(p => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'p-2.5 rounded-xl border border-studio-border hover:bg-studio-bg transition flex items-center gap-2.5 text-left';
+        btn.innerHTML = `
+          <div class="flex -space-x-1 shrink-0">
+            <span class="w-4 h-4 rounded-full border border-white" style="background:${p.shirt}"></span>
+            <span class="w-4 h-4 rounded-full border border-white" style="background:${p.pants}"></span>
+          </div>
+          <span class="text-xs font-medium text-studio-ink truncate">${p.name}</span>
+        `;
+        btn.addEventListener('click', () => {
+          state.colors.shirt = p.shirt;
+          state.colors.pants = p.pants;
+          state.outfitStyle = p.outfit;
+          state.undershirt = p.undershirt;
+          syncAllUI();
+          renderActiveView();
+          showToast(`Tema "${p.name}" diterapkan`);
+        });
+        el.appendChild(btn);
+      });
+    }
+
+    function buildBgSwatches() {
+      const el = document.getElementById('bgSwatches');
+      el.innerHTML = '';
+      BG_SWATCHES.forEach(sw => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `px-2.5 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-1.5 transition ${
+          state.bgColor.toLowerCase() === sw.hex.toLowerCase()
+            ? 'border-studio-accent bg-[#5B8DB8]/10 text-studio-ink'
+            : 'border-studio-border bg-white text-studio-muted hover:text-studio-ink'
+        }`;
+        btn.innerHTML = `<span class="w-3 h-3 rounded-full border border-zinc-300" style="background:${sw.hex}"></span><span>${sw.name}</span>`;
+        btn.addEventListener('click', () => {
+          state.bgMode = 'solid';
+          state.bgColor = sw.hex;
+          syncAllUI();
+          renderActiveView();
+        });
+        el.appendChild(btn);
+      });
+    }
+
+    function syncToggleChips() {
+      const setChip = (id, active) => {
+        const el = document.getElementById(id);
+        el.className = 'toggle-chip px-3 py-1.5 rounded-lg border text-xs font-medium transition flex items-center gap-1.5 ' +
+          (active
+            ? 'border-studio-accent bg-[#5B8DB8]/12 text-studio-ink'
+            : 'border-studio-border bg-white text-studio-muted hover:text-studio-ink');
+      };
+      setChip('toggleFlip', state.flip);
+      setChip('toggleGrid', state.showGrid);
+      setChip('toggleIdle', state.idleAnim);
+      setChip('toggleEffects', state.showEffects);
+      setChip('toggleTransparent', state.bgMode === 'transparent');
+
+      const bgSolid = document.getElementById('bgModeSolid');
+      const bgTrans = document.getElementById('bgModeTransparent');
+      bgSolid.className = 'py-2 px-3 rounded-xl border text-xs font-medium transition ' +
+        (state.bgMode === 'solid' ? 'border-studio-accent bg-[#5B8DB8]/10 text-studio-ink' : 'border-studio-border bg-white text-studio-muted');
+      bgTrans.className = 'py-2 px-3 rounded-xl border text-xs font-medium transition ' +
+        (state.bgMode === 'transparent' ? 'border-studio-accent bg-[#5B8DB8]/10 text-studio-ink' : 'border-studio-border bg-white text-studio-muted');
+      document.getElementById('bgSwatchArea').style.opacity = state.bgMode === 'solid' ? '1' : '0.45';
+      document.getElementById('bgColorPicker').value = state.bgColor;
+      document.getElementById('bgHexText').textContent = state.bgColor.toUpperCase();
+    }
+
+    function syncAllUI() {
+      buildSelectableGrid('poseGrid', POSES, state.pose, val => { state.pose = val; syncAllUI(); renderActiveView(); });
+      buildSelectableGrid('exprGrid', EXPRESSIONS, state.expression, val => { state.expression = val; syncAllUI(); renderActiveView(); }, 'text-center');
+      buildSelectableGrid('hairGrid', HAIR_STYLES, state.hairStyle, val => { state.hairStyle = val; syncAllUI(); renderActiveView(); });
+      buildSelectableGrid('glassesGrid', GLASSES_STYLES, state.glassesStyle, val => { state.glassesStyle = val; syncAllUI(); renderActiveView(); });
+      buildSelectableGrid('outfitGrid', OUTFIT_STYLES, state.outfitStyle, val => { state.outfitStyle = val; syncAllUI(); renderActiveView(); });
+      buildSelectableGrid('outlineGrid', OUTLINE_STYLES, state.outline, val => { state.outline = val; syncAllUI(); renderActiveView(); }, 'text-center');
+      buildSelectableGrid('scaleGrid', EXPORT_SCALES, state.exportScale, val => { state.exportScale = val; syncAllUI(); updateReadouts(); }, 'text-center');
+
+      document.getElementById('chkUndershirt').checked = state.undershirt;
+      document.getElementById('chkWatch').checked = state.watch;
+      document.getElementById('chkStool').checked = state.stool;
+
+      buildOutfitPresets();
+      buildColorControls();
+      buildBgSwatches();
+      syncToggleChips();
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        state.activeTab = tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const active = b.dataset.tab === tab;
+          b.className = 'tab-btn py-3 px-2 text-xs border-b-2 transition ' +
+            (active ? 'font-semibold border-studio-ink text-studio-ink bg-white' : 'font-medium border-transparent text-studio-muted hover:text-studio-ink');
+        });
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`tab-${tab}`).classList.remove('hidden');
+      });
+    });
+
+    document.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.viewMode = btn.dataset.view;
+        document.querySelectorAll('.view-btn').forEach(b => {
+          const active = b.dataset.view === state.viewMode;
+          b.className = 'view-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition ' +
+            (active ? 'bg-studio-ink text-white' : 'text-studio-muted hover:text-studio-ink');
+        });
+        renderActiveView();
+      });
+    });
+
+    // Quick canvas click cycles expression
+    document.getElementById('canvasFrame').addEventListener('click', () => {
+      const idx = EXPRESSIONS.findIndex(e => e.id === state.expression);
+      state.expression = EXPRESSIONS[(idx + 1) % EXPRESSIONS.length].id;
+      syncAllUI();
+      renderActiveView();
+    });
+
+    // Sheet tile click selects pose/expression
+    sheetCanvas.addEventListener('click', e => {
+      const rect = sheetCanvas.getBoundingClientRect();
+      const sx = (e.clientX - rect.left) * (sheetCanvas.width / rect.width);
+      const sy = (e.clientY - rect.top) * (sheetCanvas.height / rect.height);
+      const hit = sheetHitboxes.find(b => sx >= b.x && sx <= b.x + b.w && sy >= b.y && sy <= b.y + b.h);
+      if (hit) {
+        if (state.viewMode === 'sheet-expressions') state.expression = hit.id;
+        if (state.viewMode === 'sheet-poses') state.pose = hit.id;
+        state.viewMode = 'single';
+        document.querySelectorAll('.view-btn').forEach(b => {
+          const active = b.dataset.view === 'single';
+          b.className = 'view-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition ' +
+            (active ? 'bg-studio-ink text-white' : 'text-studio-muted hover:text-studio-ink');
+        });
+        syncAllUI();
+        renderActiveView();
+      }
+    });
+
+    // Toggles
+    document.getElementById('toggleFlip').addEventListener('click', () => { state.flip = !state.flip; syncToggleChips(); renderActiveView(); });
+    document.getElementById('toggleGrid').addEventListener('click', () => { state.showGrid = !state.showGrid; syncToggleChips(); renderActiveView(); });
+    document.getElementById('toggleIdle').addEventListener('click', () => { state.idleAnim = !state.idleAnim; syncToggleChips(); renderActiveView(); });
+    document.getElementById('toggleEffects').addEventListener('click', () => { state.showEffects = !state.showEffects; syncToggleChips(); renderActiveView(); });
+    document.getElementById('toggleTransparent').addEventListener('click', () => {
+      state.bgMode = state.bgMode === 'transparent' ? 'solid' : 'transparent';
+      syncToggleChips(); renderActiveView();
+    });
+
+    // Accessory Checkboxes
+    document.getElementById('chkUndershirt').addEventListener('change', e => { state.undershirt = e.target.checked; renderActiveView(); });
+    document.getElementById('chkWatch').addEventListener('change', e => { state.watch = e.target.checked; renderActiveView(); });
+    document.getElementById('chkStool').addEventListener('change', e => { state.stool = e.target.checked; renderActiveView(); });
+
+    // Background controls
+    document.getElementById('bgModeSolid').addEventListener('click', () => { state.bgMode = 'solid'; syncToggleChips(); renderActiveView(); });
+    document.getElementById('bgModeTransparent').addEventListener('click', () => { state.bgMode = 'transparent'; syncToggleChips(); renderActiveView(); });
+    document.getElementById('bgColorPicker').addEventListener('input', e => {
+      state.bgMode = 'solid';
+      state.bgColor = e.target.value;
+      syncToggleChips();
+      buildBgSwatches();
+      renderActiveView();
+    });
+
+    // Global Buttons
+    document.getElementById('btnReset').addEventListener('click', () => {
+      const view = state.viewMode;
+      const tab = state.activeTab;
+      state = getDefaultState();
+      state.viewMode = view;
+      state.activeTab = tab;
+      syncAllUI();
+      renderActiveView();
+      showToast('Karakter utama dipulihkan');
+    });
+
+    document.getElementById('btnRandom').addEventListener('click', () => {
+      const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+      state.pose = pick(POSES).id;
+      state.expression = pick(EXPRESSIONS).id;
+      state.hairStyle = pick(HAIR_STYLES).id;
+      state.glassesStyle = pick(GLASSES_STYLES).id;
+      state.outfitStyle = pick(OUTFIT_STYLES).id;
+      state.colors.skin = pick(COLOR_SWATCHES.skin);
+      state.colors.hair = pick(COLOR_SWATCHES.hair);
+      state.colors.shirt = pick(COLOR_SWATCHES.shirt);
+      state.colors.pants = pick(COLOR_SWATCHES.pants);
+      state.colors.glasses = pick(COLOR_SWATCHES.glasses);
+      syncAllUI();
+      renderActiveView();
+      showToast('Karakter diacak');
+    });
+
+    document.getElementById('btnHeaderExport').addEventListener('click', () => {
+      if (state.viewMode === 'single') exportCharacterPNG();
+      else exportSheetPNG(state.viewMode);
+    });
+    document.getElementById('btnExportChar').addEventListener('click', exportCharacterPNG);
+    document.getElementById('btnExportExprSheet').addEventListener('click', () => exportSheetPNG('sheet-expressions'));
+    document.getElementById('btnExportPoseSheet').addEventListener('click', () => exportSheetPNG('sheet-poses'));
+    document.getElementById('btnCopyQuick').addEventListener('click', copyCharacterPNG);
+    document.getElementById('btnCopyExport').addEventListener('click', copyCharacterPNG);
+
+    // Boot
+    window.addEventListener('load', () => {
+      syncAllUI();
+      renderActiveView();
+      requestAnimationFrame(animationLoop);
+    });
+  </script>
+</body>
+</html>
