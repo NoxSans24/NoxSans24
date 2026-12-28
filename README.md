@@ -91,28 +91,22 @@ I'm **Muhammad Ihsan Hanafi** (*NoxSans*), an Informatics student with an intere
 
 ## System Stats
 
-Live public GitHub activity formatted in matching sapphire blue.
+Self-made live GitHub telemetry auto-updated every 12 hours via GitHub Actions.
 
 <p align="center">
-  <img src="https://github-readme-stats.shion.dev/api?username=NoxSans24&show_icons=true&bg_color=090D16&title_color=60A5FA&text_color=CBD5E1&icon_color=3B82F6&border_color=1E2A42&hide_border=false&include_all_commits=false&count_private=false" width="431" height="180" alt="GitHub statistics card for NoxSans24" />
-  <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=NoxSans24&layout=compact&bg_color=090D16&title_color=60A5FA&text_color=CBD5E1&border_color=1E2A42&hide_border=false&include_all_commits=false&count_private=false" width="327" height="180" alt="Most used programming languages for NoxSans24" />
-</p>
-
-<p align="center">
-  <img src="https://streak-stats.demolab.com/?user=NoxSans24&background=090D16&border=1E2A42&stroke=1E2A42&ring=3B82F6&fire=60A5FA&currStreakNum=F8FAFC&sideNums=F8FAFC&currStreakLabel=60A5FA&sideLabels=94A3B8&dates=94A3B8" width="495" height="195" alt="GitHub contribution streak statistics for NoxSans24" />
+  <img src="./assets/profile/stats-overview.svg" width="860" height="196" alt="Self-made live GitHub telemetry and contribution streak for NoxSans24" />
+  <br />
+  <img src="./assets/profile/stats-languages.svg" width="860" height="164" alt="Self-made language distribution and 12-month activity curve for NoxSans24" />
 </p>
 
 <details>
-  <summary><strong>Activity Graph &amp; Developer Quote</strong></summary>
+  <summary><strong>Live Verification &amp; Developer Quote</strong></summary>
   <br />
-  <p align="center">
-    <img src="https://github-readme-activity-graph.vercel.app/graph?username=NoxSans24&bg_color=090D16&color=CBD5E1&line=3B82F6&point=93C5FD&area=true&area_color=172554&border_color=1E2A42&hide_border=false" width="840" height="294" alt="GitHub contribution activity graph for NoxSans24" />
-  </p>
   <p align="center">
     <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=dark&border=true" alt="Random developer quote" />
   </p>
   <p align="center">
-    <sub>Fallback: view live activity directly at <a href="https://github.com/NoxSans24">github.com/NoxSans24</a>.</sub>
+    <sub>Stats generated directly by <code>generator/generate_live_stats.py</code> from the GitHub GraphQL API. Verify live activity on <a href="https://github.com/NoxSans24">github.com/NoxSans24</a>.</sub>
   </p>
 </details>
 
@@ -125,17 +119,9 @@ Live public GitHub activity formatted in matching sapphire blue.
 </p>
 
 <p align="center">
-  <sub><strong>Bomberman Contribution Run</strong> (auto-updated every 12h via GitHub Actions)</sub><br />
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NoxSans24/NoxSans24/pacman-output/bomberman-contribution-graph-dark.svg?game=bomberman" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/NoxSans24/NoxSans24/pacman-output/bomberman-contribution-graph.svg?game=bomberman" />
-    <img src="https://raw.githubusercontent.com/NoxSans24/NoxSans24/pacman-output/bomberman-contribution-graph.svg?game=bomberman" width="840" height="122" alt="Bomberman contribution graph animation for NoxSans24" />
-  </picture>
-</p>
-
-<p align="center">
-  <sub><strong>Sapphire Snake Contribution Run</strong> (auto-updated every 12h via GitHub Actions)</sub><br />
-  <img src="https://raw.githubusercontent.com/NoxSans24/NoxSans24/snake-output/snake.svg" width="840" height="183" alt="Sapphire blue snake contribution grid animation for NoxSans24" />
+  <img src="./assets/profile/arcade-snake.svg" width="860" height="218" alt="Self-made animated Sapphire Snake contribution grid for NoxSans24" />
+  <br />
+  <img src="./assets/profile/arcade-chomper.svg" width="860" height="218" alt="Self-made animated Contribution Chomper grid for NoxSans24" />
 </p>
 
 <p align="center">

@@ -31,7 +31,10 @@ noxsans-pixel-profile/
 
 ```powershell
 python generator/generate_editorial_profile.py
+python generator/generate_live_stats.py --username NoxSans24
 ```
+
+Keempat SVG live stats dan arcade (`stats-overview.svg`, `stats-languages.svg`, `arcade-snake.svg`, `arcade-chomper.svg`) juga diperbarui otomatis setiap 12 jam oleh workflow `.github/workflows/update-stats.yml`.
 
 ## 2B. Regenerasi Aset Pixel Art SVG (Arsip Opsional)
 

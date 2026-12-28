@@ -290,7 +290,7 @@ def make_arcade_banner() -> str:
   <rect x="0.5" y="0.5" width="859" height="51" rx="10" fill="{SURFACE}" stroke="{BORDER}" stroke-width="1"/>
   <circle cx="26" cy="26" r="4" fill="{ICE}" class="arc-dot"/>
   <text x="42" y="30" fill="{WHITE}" font-family="{FONT_SANS}" font-size="14" font-weight="700" letter-spacing="0.4">Contribution Arcade</text>
-  <text x="192" y="30" fill="{MUTED}" font-family="{FONT_MONO}" font-size="11" letter-spacing="0.8">AUTO-SYNCED EVERY 12H  ·  BOMBERMAN &amp; SNAKE</text>
+  <text x="192" y="30" fill="{MUTED}" font-family="{FONT_MONO}" font-size="11" letter-spacing="0.8">AUTO-SYNCED EVERY 12H  ·  SNAKE &amp; CHOMPER</text>
   <g fill="{BLUE}">
     <rect x="798" y="16" width="3.5" height="20" rx="1.75" class="eq1"/>
     <rect x="806" y="16" width="3.5" height="20" rx="1.75" class="eq2" fill="{ICE}"/>
