@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="188" viewBox="0 0 412 188" fill="none" role="img" aria-label="AI StudyMate project card">
+  <title>AI StudyMate project card</title>
+  <defs>
+    <linearGradient id="cardEdge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="411" height="187" rx="12" fill="#101726" stroke="#1E2A42" stroke-width="1"/>
+  <rect x="24" y="0.5" width="96" height="2" rx="1" fill="url(#cardEdge)"/>
+
+  <!-- Header meta + vector miniature -->
+  <text x="24" y="34" fill="#60A5FA" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.4">05 · AI LEARNING</text>
+  <g transform="translate(344, 18)">
+    <rect x="0" y="0" width="44" height="44" rx="10" fill="#141D30" stroke="#2B3B5C" stroke-width="1"/>
+    <circle cx="22" cy="22" r="10" stroke="#2B3B5C" stroke-width="1.6"/><circle cx="22" cy="22" r="4" fill="#3B82F6"/><circle cx="14" cy="15" r="2" fill="#93C5FD"/><circle cx="30" cy="15" r="2" fill="#60A5FA"/><circle cx="22" cy="32" r="2" fill="#F8FAFC"/>
+  </g>
+
+  <!-- Title & description -->
+  <text x="24" y="68" fill="#F8FAFC" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.2">AI StudyMate</text>
+  <text x="24" y="94" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">AI learning companion for IT students with</text>
+  <text x="24" y="112" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">FastAPI backend, summaries &amp; interactive quizzes.</text>
+
+  <!-- Stack pills & right CTA -->
+  <rect x="24.0" y="138" width="54.4" height="24" rx="6" fill="#141D30" stroke="#2B3B5C" stroke-width="0.9"/>
+  <text x="51.2" y="154" fill="#93C5FD" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="500" text-anchor="middle">Python</text>
+  <rect x="84.4" y="138" width="60.8" height="24" rx="6" fill="#141D30" stroke="#2B3B5C" stroke-width="0.9"/>
+  <text x="114.8" y="154" fill="#93C5FD" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="500" text-anchor="middle">FastAPI</text>
+  <rect x="151.2" y="138" width="44.0" height="24" rx="6" fill="#141D30" stroke="#2B3B5C" stroke-width="0.9"/>
+  <text x="173.2" y="154" fill="#93C5FD" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="500" text-anchor="middle">AI</text>
+  <text x="388" y="154" fill="#60A5FA" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="end">Open repo &gt;</text>
+</svg>

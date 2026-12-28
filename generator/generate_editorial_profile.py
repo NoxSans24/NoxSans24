@@ -125,14 +125,14 @@ def make_hero_banner() -> str:
     </g>
 
     <!-- Left editorial typography column -->
-    <text x="48" y="64" fill="{ICE}" font-family="{FONT_MONO}" font-size="11.5" font-weight="600" letter-spacing="1.8">NOXSANS24  /  INFORMATICS STUDENT</text>
+    <text x="48" y="64" fill="{ICE}" font-family="{FONT_MONO}" font-size="11.5" font-weight="600" letter-spacing="1.6">NOXSANS24  /  INFORMATICS · UNIVERSITAS GUNADARMA</text>
     <text x="48" y="110" fill="{WHITE}" font-family="{FONT_SANS}" font-size="34" font-weight="700" letter-spacing="-0.6">Muhammad Ihsan Hanafi</text>
     <text x="48" y="140" fill="{SILVER}" font-family="{FONT_SANS}" font-size="15" font-weight="400">Software Developer  ·  Web &amp; Backend  ·  Cybersecurity</text>
     <text x="48" y="166" fill="{SKY}" font-family="{FONT_SANS}" font-size="13.5" font-weight="500">Engineering Intelligence, Building Possibilities.</text>
 
     <!-- Active status row -->
     <circle cx="53" cy="208" r="3.5" fill="{ICE}" class="pulse-dot"/>
-    <text x="66" y="212" fill="{MUTED}" font-family="{FONT_MONO}" font-size="11" font-weight="500" letter-spacing="0.9">ACTIVE TRACKS: GOLANG · WEB · DBMS · BACKEND</text>
+    <text x="66" y="212" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10.5" font-weight="500" letter-spacing="0.8">FULL-STACK WEB · BACKEND APIs · MOBILE (FLUTTER) · ML</text>
   </g>
 
   <rect x="0.5" y="0.5" width="859" height="247" rx="14" stroke="{BORDER}" stroke-width="1"/>"""
@@ -208,12 +208,12 @@ def _make_project_card(
     pill_parts = []
     px = 24
     for p in pills:
-        pw = max(46, len(p) * 7 + 18)
+        pw = max(44, len(p) * 6.4 + 16)
         pill_parts.append(
-            f'  <rect x="{px}" y="138" width="{pw}" height="24" rx="6" fill="{CARD}" stroke="{BORDER_HI}" stroke-width="0.9"/>\n'
-            f'  <text x="{px + pw / 2:.1f}" y="154" fill="{SKY}" font-family="{FONT_MONO}" font-size="10.5" font-weight="500" text-anchor="middle">{escape(p)}</text>'
+            f'  <rect x="{px:.1f}" y="138" width="{pw:.1f}" height="24" rx="6" fill="{CARD}" stroke="{BORDER_HI}" stroke-width="0.9"/>\n'
+            f'  <text x="{px + pw / 2:.1f}" y="154" fill="{SKY}" font-family="{FONT_MONO}" font-size="10" font-weight="500" text-anchor="middle">{escape(p)}</text>'
         )
-        px += pw + 8
+        px += pw + 6
 
     body = f"""  <defs>
     <linearGradient id="cardEdge" x1="0" y1="0" x2="1" y2="0">
@@ -356,20 +356,53 @@ def main() -> None:
     files.append(_save("hero-banner.svg", make_hero_banner()))
     files.append(_save("focus-strip.svg", make_focus_strip()))
 
-    # 4 Project cards
+    # 6 Real Shipped Flagship Project cards
     files.append(
         _save(
-            "project-healthymeal.svg",
+            "project-company-profile.svg",
             _make_project_card(
-                "01 · FRONT-END",
-                "HealthyMeal",
-                "Meal planning and nutrition front-end prototype",
-                "with clean, accessible recipe exploration.",
-                ["HTML", "Front-End"],
-                "Open repository >",
-                f'<circle cx="22" cy="22" r="11" stroke="{BORDER_HI}" stroke-width="3"/>'
-                f'<path d="M22 11 A11 11 0 1 1 12.5 27.5" stroke="{ICE}" stroke-width="3" stroke-linecap="round"/>'
-                f'<circle cx="22" cy="22" r="3" fill="{WHITE}"/>',
+                "01 · FULL-STACK",
+                "Amanah Selaras Karya",
+                "Headless WordPress & React Router SSR property",
+                "platform with hybrid theme and security hardening.",
+                ["TypeScript", "React", "PHP"],
+                "48 commits >",
+                f'<rect x="10" y="13" width="24" height="18" rx="3" stroke="{ICE}" stroke-width="1.8"/>'
+                f'<line x1="10" y1="19" x2="34" y2="19" stroke="{BORDER_HI}" stroke-width="1.4"/>'
+                f'<rect x="14" y="23" width="7" height="4" rx="1" fill="{BLUE}"/>'
+                f'<rect x="24" y="23" width="6" height="4" rx="1" fill="{SKY}"/>',
+            ),
+        )
+    )
+    files.append(
+        _save(
+            "project-anantalia.svg",
+            _make_project_card(
+                "02 · BACKEND + WEB",
+                "Anantalia Trans Platform",
+                "Prisma & PostgreSQL API (RBAC, MFA TOTP, fleet)",
+                "paired with a multi-page public transport website.",
+                ["Node.js", "Prisma", "PostgreSQL"],
+                "37 commits >",
+                f'<ellipse cx="22" cy="14" rx="10" ry="3.5" stroke="{ICE}" stroke-width="1.8"/>'
+                f'<path d="M12 14v16c0 1.9 4.5 3.5 10 3.5s10-1.6 10-3.5V14" stroke="{ICE}" stroke-width="1.8"/>'
+                f'<path d="M12 22c0 1.9 4.5 3.5 10 3.5s10-1.6 10-3.5" stroke="{BLUE}" stroke-width="1.5"/>',
+            ),
+        )
+    )
+    files.append(
+        _save(
+            "project-taskbell.svg",
+            _make_project_card(
+                "03 · MOBILE + API",
+                "TaskBell",
+                "Offline-first Android task manager built in Flutter",
+                "with Express, TypeScript & Prisma sync backend.",
+                ["Flutter", "Dart", "Express"],
+                "Open repo >",
+                f'<rect x="14" y="9" width="16" height="26" rx="3" stroke="{ICE}" stroke-width="1.8"/>'
+                f'<line x1="19" y1="30" x2="25" y2="30" stroke="{WHITE}" stroke-width="1.6" stroke-linecap="round"/>'
+                f'<polyline points="18,20 21,23 26,16" stroke="{BLUE}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
             ),
         )
     )
@@ -377,12 +410,12 @@ def main() -> None:
         _save(
             "project-student-prediction.svg",
             _make_project_card(
-                "02 · DATA SCIENCE",
-                "Student Prediction System",
-                "Exploratory data analysis and predictive modeling",
-                "experiments built with the Python data stack.",
-                ["Python", "ML"],
-                "Open repository >",
+                "04 · DATA SCIENCE",
+                "Student Performance Analytics",
+                "Academic KPI dashboard, ML GPA prediction, and",
+                "early risk assessment with role-based access.",
+                ["Python", "Scikit-learn", "ML"],
+                "Open repo >",
                 f'<polyline points="9,30 17,22 24,26 35,13" stroke="{ICE}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
                 f'<circle cx="17" cy="22" r="2.2" fill="{WHITE}"/>'
                 f'<circle cx="24" cy="26" r="2.2" fill="{WHITE}"/>'
@@ -392,34 +425,34 @@ def main() -> None:
     )
     files.append(
         _save(
-            "project-library.svg",
+            "project-aistudy.svg",
             _make_project_card(
-                "03 · ARCHIVE SLOT",
-                "Library Management System",
-                "Structured catalog, borrowing records, and",
-                "member administration workflow.",
-                ["Repository slot"],
-                "Browse repos >",
-                f'<rect x="11" y="12" width="5" height="20" rx="1.5" fill="{BLUE}"/>'
-                f'<rect x="19" y="16" width="5" height="16" rx="1.5" fill="{ICE}"/>'
-                f'<rect x="27" y="10" width="5" height="22" rx="1.5" fill="{SKY}"/>',
+                "05 · AI LEARNING",
+                "AI StudyMate",
+                "AI learning companion for IT students with",
+                "FastAPI backend, summaries & interactive quizzes.",
+                ["Python", "FastAPI", "AI"],
+                "Open repo >",
+                f'<circle cx="22" cy="22" r="10" stroke="{BORDER_HI}" stroke-width="1.6"/>'
+                f'<circle cx="22" cy="22" r="4" fill="{BLUE}"/>'
+                f'<circle cx="14" cy="15" r="2" fill="{SKY}"/>'
+                f'<circle cx="30" cy="15" r="2" fill="{ICE}"/>'
+                f'<circle cx="22" cy="32" r="2" fill="{WHITE}"/>',
             ),
         )
     )
     files.append(
         _save(
-            "project-pos.svg",
+            "project-portfolio.svg",
             _make_project_card(
-                "04 · COMMERCE SLOT",
-                "POS Rumah Makan",
-                "Point-of-sale order entry, menu handling,",
-                "and receipt processing workflow.",
-                ["Repository slot"],
-                "Browse repos >",
-                f'<rect x="12" y="10" width="20" height="24" rx="2.5" stroke="{ICE}" stroke-width="1.8"/>'
-                f'<line x1="16" y1="16" x2="28" y2="16" stroke="{WHITE}" stroke-width="1.6" stroke-linecap="round"/>'
-                f'<line x1="16" y1="22" x2="25" y2="22" stroke="{MUTED}" stroke-width="1.6" stroke-linecap="round"/>'
-                f'<line x1="16" y1="28" x2="28" y2="28" stroke="{BLUE}" stroke-width="1.8" stroke-linecap="round"/>',
+                "06 · PORTFOLIO",
+                "NoxSans Portfolio",
+                "Technical editorial portfolio with interactive",
+                "Live Demo Terminal and swipeable showcases.",
+                ["Astro", "TypeScript", "Tailwind"],
+                "Live site >",
+                f'<polyline points="14,17 19,22 14,27" stroke="{ICE}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+                f'<line x1="22" y1="27" x2="31" y2="27" stroke="{WHITE}" stroke-width="2" stroke-linecap="round"/>',
             ),
         )
     )
@@ -435,7 +468,8 @@ def main() -> None:
     files.append(_make_icon("icon-hardware.svg", "Hardware icon", f'<rect x="8" y="8" width="8" height="8" rx="1.4" {s}/><line x1="10" y1="5.5" x2="10" y2="8" {s}/><line x1="14" y1="5.5" x2="14" y2="8" {s}/><line x1="10" y1="16" x2="10" y2="18.5" {s}/><line x1="14" y1="16" x2="14" y2="18.5" {s}/>'))
     files.append(_make_icon("icon-gaming.svg", "Gaming icon", f'<rect x="5.5" y="8.5" width="13" height="7" rx="3" {s}/><line x1="8.5" y1="12" x2="11.5" y2="12" {s}/><line x1="10" y1="10.5" x2="10" y2="13.5" {s}/><circle cx="15" cy="11.2" r="0.8" fill="{WHITE}"/><circle cx="16.5" cy="12.8" r="0.8" fill="{ICE}"/>'))
 
-    # 6 Sleek social buttons
+    # 7 Sleek social buttons (Portfolio + original 6)
+    files.append(_make_social("social-portfolio.svg", "Portfolio", '<circle cx="9" cy="9" r="7"/><line x1="2.2" y1="9" x2="15.8" y2="9"/><ellipse cx="9" cy="9" rx="3.2" ry="7"/>'))
     files.append(_make_social("social-github.svg", "GitHub", '<path d="M9 17c-4 1.2-4-2-6-2.5m12 4.5v-3.2a2.8 2.8 0 0 0-.8-2.2c2.6-.3 5.3-1.3 5.3-5.8a4.5 4.5 0 0 0-1.2-3.1 4.2 4.2 0 0 0-.1-3.1s-1-.3-3.2 1.2a11 11 0 0 0-5.8 0C6 1.3 5 1.6 5 1.6a4.2 4.2 0 0 0-.1 3.1A4.5 4.5 0 0 0 3.7 7.8c0 4.5 2.7 5.5 5.3 5.8A2.8 2.8 0 0 0 8.2 15.8V19" transform="scale(0.92)"/>'))
     files.append(_make_social("social-linkedin.svg", "LinkedIn", '<rect x="1.5" y="1.5" width="15" height="15" rx="2.5"/><line x1="5.5" y1="7.5" x2="5.5" y2="13"/><circle cx="5.5" cy="5" r="0.8" fill="#60A5FA"/><path d="M9.5 13V7.5M9.5 10a2.5 2.5 0 0 1 5 0v3"/>'))
     files.append(_make_social("social-discord.svg", "Discord", '<rect x="1.5" y="4" width="15" height="10" rx="4"/><circle cx="6.5" cy="9" r="1.2" fill="#60A5FA"/><circle cx="11.5" cy="9" r="1.2" fill="#60A5FA"/>'))

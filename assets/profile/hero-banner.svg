@@ -73,14 +73,14 @@
     </g>
 
     <!-- Left editorial typography column -->
-    <text x="48" y="64" fill="#60A5FA" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="1.8">NOXSANS24  /  INFORMATICS STUDENT</text>
+    <text x="48" y="64" fill="#60A5FA" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="1.6">NOXSANS24  /  INFORMATICS · UNIVERSITAS GUNADARMA</text>
     <text x="48" y="110" fill="#F8FAFC" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.6">Muhammad Ihsan Hanafi</text>
     <text x="48" y="140" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400">Software Developer  ·  Web &amp; Backend  ·  Cybersecurity</text>
     <text x="48" y="166" fill="#93C5FD" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500">Engineering Intelligence, Building Possibilities.</text>
 
     <!-- Active status row -->
     <circle cx="53" cy="208" r="3.5" fill="#60A5FA" class="pulse-dot"/>
-    <text x="66" y="212" fill="#94A3B8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="500" letter-spacing="0.9">ACTIVE TRACKS: GOLANG · WEB · DBMS · BACKEND</text>
+    <text x="66" y="212" fill="#94A3B8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="500" letter-spacing="0.8">FULL-STACK WEB · BACKEND APIs · MOBILE (FLUTTER) · ML</text>
   </g>
 
   <rect x="0.5" y="0.5" width="859" height="247" rx="14" stroke="#1E2A42" stroke-width="1"/>

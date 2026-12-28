@@ -61,14 +61,26 @@ query($login: String!) {
   user(login: $login) {
     name
     followers { totalCount }
-    repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
+    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, orderBy: {field: UPDATED_AT, direction: DESC}) {
       totalCount
       nodes {
         name
         isPrivate
+        updatedAt
         stargazerCount
+        primaryLanguage { name }
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
           edges { size node { name } }
+        }
+        defaultBranchRef {
+          target {
+            ... on Commit {
+              history(first: 1) {
+                totalCount
+                nodes { messageHeadline committedDate }
+              }
+            }
+          }
         }
       }
     }
@@ -173,6 +185,22 @@ def parse_metrics(raw: dict[str, Any]) -> dict[str, Any]:
         monthly[ym] = monthly.get(ym, 0) + int(d["contributionCount"])
     monthly_list = list(monthly.items())[-12:]
 
+    # Recent shipped public engineering repos (exclude meta profile repo)
+    recent_repos = []
+    for repo in repos:
+        if repo["name"].lower() == raw["data"]["user"].get("login", "noxsans24").lower() or repo["name"] == "NoxSans24":
+            continue
+        hist = (repo.get("defaultBranchRef") or {}).get("target", {}).get("history", {})
+        nodes = hist.get("nodes") or []
+        headline = nodes[0]["messageHeadline"] if nodes else "Updated repository"
+        recent_repos.append({
+            "name": repo["name"],
+            "lang": (repo.get("primaryLanguage") or {}).get("name") or "Code",
+            "commits": int(hist.get("totalCount") or 0),
+            "updated": (repo.get("updatedAt") or "")[:10],
+            "headline": headline,
+        })
+
     return {
         "total_contribs": int(cal["totalContributions"]),
         "commits": int(cc["totalCommitContributions"]),
@@ -188,6 +216,7 @@ def parse_metrics(raw: dict[str, Any]) -> dict[str, Any]:
         "top_langs": top_langs,
         "monthly": monthly_list,
         "weeks": weeks,
+        "recent_repos": recent_repos[:4],
     }
 
 
@@ -736,6 +765,58 @@ def build_arcade_chomper(m: dict[str, Any]) -> str:
     )
 
 
+# =========================================================================
+# 5. RECENT SHIPPED WORK (860x188) - Live Public Repositories
+# =========================================================================
+
+def _clean_text(text: str, max_len: int = 44) -> str:
+    clean = " ".join(text.replace("\u2014", "-").split())
+    if len(clean) > max_len:
+        return clean[: max_len - 3].rstrip() + "..."
+    return clean
+
+
+def build_recent_work(m: dict[str, Any]) -> str:
+    items = m.get("recent_repos", [])[:4]
+    row_svg = []
+    for idx, repo in enumerate(items):
+        y = 54 + idx * 32
+        sep = (
+            f'  <line x1="24" y1="{y - 5}" x2="836" y2="{y - 5}" stroke="{BORDER}" stroke-width="0.8"/>\n'
+            if idx > 0
+            else ""
+        )
+        name = _clean_text(repo["name"], 24)
+        lang = _clean_text(repo["lang"], 12)
+        lang_w = max(46, len(lang) * 6.5 + 14)
+        headline = _clean_text(repo["headline"], 44)
+        meta = f'{repo["commits"]} commits · {repo["updated"]}'
+        row_svg.append(
+            f"{sep}"
+            f'  <circle cx="30" cy="{y + 11}" r="2.8" fill="{ICE if idx == 0 else BLUE}"/>\n'
+            f'  <text x="42" y="{y + 15}" fill="{WHITE}" font-family="{FONT_SANS}" font-size="12.5" font-weight="600">{escape(name)}</text>\n'
+            f'  <rect x="228" y="{y + 1}" width="{lang_w:.1f}" height="19" rx="5" fill="{CARD}" stroke="{BORDER_HI}" stroke-width="0.8"/>\n'
+            f'  <text x="{228 + lang_w / 2:.1f}" y="{y + 14}" fill="{SKY}" font-family="{FONT_MONO}" font-size="9.5" text-anchor="middle">{escape(lang)}</text>\n'
+            f'  <text x="328" y="{y + 15}" fill="{SILVER}" font-family="{FONT_SANS}" font-size="11.5">{escape(headline)}</text>\n'
+            f'  <text x="836" y="{y + 15}" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10" text-anchor="end">{escape(meta)}</text>'
+        )
+
+    body = f"""  <defs>
+    <style>
+      .rw-pulse {{ animation: rwBlink 2.8s ease-in-out infinite; }}
+      @keyframes rwBlink {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+      @media (prefers-reduced-motion: reduce) {{ .rw-pulse {{ animation: none; }} }}
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="859" height="187" rx="14" fill="{SURFACE}" stroke="{BORDER}" stroke-width="1"/>
+  <circle cx="30" cy="30" r="3" fill="{ICE}" class="rw-pulse"/>
+  <text x="41" y="34" fill="{ICE}" font-family="{FONT_MONO}" font-size="11" font-weight="600" letter-spacing="1.4">RECENT SHIPPED WORK</text>
+  <text x="836" y="34" fill="{MUTED}" font-family="{FONT_MONO}" font-size="10" text-anchor="end">PUBLIC REPOSITORIES · AUTO-SYNCED</text>
+  <line x1="24" y1="44" x2="836" y2="44" stroke="{BORDER}" stroke-width="1"/>
+{chr(10).join(row_svg)}"""
+    return _svg_wrap(860, 188, "NoxSans24 Recent Shipped GitHub Repositories", body)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate live GitHub stats and arcade SVGs.")
     parser.add_argument("--username", default="NoxSans24", help="GitHub username")
@@ -749,6 +830,7 @@ def main() -> None:
     outputs = [
         ("stats-overview.svg", build_stats_overview(metrics)),
         ("stats-languages.svg", build_stats_languages(metrics)),
+        ("recent-work.svg", build_recent_work(metrics)),
         ("arcade-snake.svg", build_arcade_snake(metrics)),
         ("arcade-chomper.svg", build_arcade_chomper(metrics)),
     ]

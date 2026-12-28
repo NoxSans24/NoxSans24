@@ -98,7 +98,7 @@
   <!-- HUD Header -->
   <circle cx="30" cy="30" r="3.5" fill="#60A5FA" class="snake-dot"/>
   <text x="42" y="34" fill="#F8FAFC" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">Sapphire Snake Run</text>
-  <text x="190" y="34" fill="#94A3B8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">214 CONTRIBUTIONS · 31 ACTIVE DAYS</text>
+  <text x="190" y="34" fill="#94A3B8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">219 CONTRIBUTIONS · 31 ACTIVE DAYS</text>
   <text x="720" y="34" fill="#94A3B8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" text-anchor="end">Less</text>
   <rect x="728" y="25" width="10" height="10" rx="2" fill="#131B2E"/>
   <rect x="742" y="25" width="10" height="10" rx="2" fill="#172554"/>
