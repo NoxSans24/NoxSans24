@@ -1,264 +1,102 @@
-<a id="01-game-intro"></a>
+<a id="top"></a>
 
 <p align="center">
-  <img src="./assets/interface/hero-title.svg" width="720" height="132" alt="NOXSANS.EXE retro RPG developer profile header" />
-</p>
-
-<!-- 01 // GAME INTRO -->
-<table>
-  <tr>
-    <td width="220" align="center" valign="middle">
-      <img src="./assets/character/noxsans-idle.svg" width="192" height="192" alt="NoxSans animated 16-bit monochrome pixel character working on a laptop" />
-    </td>
-    <td valign="middle">
-      <h3>Muhammad Ihsan Hanafi (NoxSans)</h3>
-      <p>
-        Informatics Student | Aspiring Software Engineer | Web &amp; Backend Developer<br />
-        Technology and Cybersecurity Enthusiast
-      </p>
-      <p>
-        <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=15&duration=3200&pause=1000&color=F2F2F2&background=0B0B0D00&vCenter=true&width=430&height=28&lines=Engineering+Intelligence%2C+Building+Possibilities.;Web+%26+Backend+Development;Database+Systems+%26+Cybersecurity;Code-Generated+Monochrome+Pixel+Profile" alt="Typing subtitle: Engineering Intelligence, Building Possibilities." />
-      </p>
-      <p>
-        <img src="https://komarev.com/ghpvc/?username=NoxSans24&label=PROFILE+VISITORS&color=29292E&style=flat-square" alt="Profile visitor counter for NoxSans24" />
-      </p>
-      <p>
-        <a href="https://github.com/NoxSans24">GitHub: @NoxSans24</a>
-      </p>
-    </td>
-  </tr>
-</table>
-
-<p align="center">
-  <a href="#02-player-profile">Player Profile</a> |
-  <a href="#03-skill-inventory">Skill Inventory</a> |
-  <a href="#04-current-missions">Current Missions</a> |
-  <a href="#05-project-quest-board">Quest Board</a> |
-  <a href="#06-player-statistics">Player Stats</a> |
-  <a href="#07-npc-dialogue">Dialogue</a> |
-  <a href="#08-pixel-arcade">Pixel Arcade</a> |
-  <a href="#09-communication-terminal">Terminal</a>
+  <img src="./assets/interface/hero-scene.svg" width="840" height="276" alt="NOXSANS.EXE animated 16-bit midnight coding scene with city skyline and dual monitors" />
 </p>
 
 <p align="center">
-  <img src="./assets/interface/divider.svg" width="720" height="24" alt="Pixel art horizontal divider" />
+  <a href="#profile">Profile</a> &nbsp;·&nbsp;
+  <a href="#skills">Skills</a> &nbsp;·&nbsp;
+  <a href="#quests">Quests</a> &nbsp;·&nbsp;
+  <a href="#stats">Stats</a> &nbsp;·&nbsp;
+  <a href="#arcade">Arcade</a> &nbsp;·&nbsp;
+  <a href="#connect">Connect</a>
 </p>
-
-<!-- 02 // PLAYER PROFILE -->
-<a id="02-player-profile"></a>
-
-## 02 // Player Profile
 
 <p align="center">
-  <img src="./assets/interface/status-hud.svg" width="720" height="168" alt="NoxSans RPG character status HUD showing thematic focus areas" />
-</p>
-
-I'm Muhammad Ihsan Hanafi, also known as NoxSans. I'm an Informatics student with an interest in software development, web technologies, databases, and cybersecurity. I enjoy turning ideas into practical projects while continuously improving my technical skills.
-
-| Field | Status Record |
-| :--- | :--- |
-| **Player Name** | Muhammad Ihsan Hanafi |
-| **Alias** | NoxSans (`NoxSans24`) |
-| **Role** | Informatics Student, Aspiring Software Engineer, Web &amp; Backend Developer |
-| **Focus** | Technology and Cybersecurity Enthusiast |
-| **Tagline** | Engineering Intelligence, Building Possibilities. |
-| **Interests** | Web Development, Backend Development, Database Management, Cybersecurity, Software Development, Robotics |
-| **Active Learning** | Golang, Web Development, DBMS, Backend Development |
-
-<details>
-  <summary><strong>Inspect Character Sprite Sheets (Code-Generated)</strong></summary>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=15&duration=3200&pause=1000&color=38BDF8&background=0B0B0F00&center=true&vCenter=true&width=440&height=28&lines=Informatics+Student;Aspiring+Software+Engineer;Web+%26+Backend+Developer;Tech+%26+Cybersecurity+Enthusiast" alt="Typing status: Informatics Student, Aspiring Software Engineer, Web & Backend Developer, Tech & Cybersecurity Enthusiast" />
   <br />
-  <p align="center">
-    <img src="./assets/character/noxsans-poses.svg" width="636" height="414" alt="NoxSans 4x2 character pose sprite sheet" />
-  </p>
-  <p align="center">
-    <img src="./assets/character/noxsans-expressions.svg" width="480" height="597" alt="NoxSans 3x3 character expression sprite sheet" />
-  </p>
-  <p align="center">
-    All sprites are generated programmatically by <code>generator/generate_pixel_art.py</code> and can be customized offline in <code>pixel_character_generator.html</code>.
-  </p>
-</details>
-
-<p align="center">
-  <img src="./assets/interface/divider.svg" width="720" height="24" alt="Pixel art horizontal divider" />
+  <img src="https://komarev.com/ghpvc/?username=NoxSans24&label=VISITORS&color=1B2133&labelColor=0B0B0F&style=flat-square" alt="Profile visitor counter for NoxSans24" />
 </p>
 
-<!-- 03 // SKILL INVENTORY -->
-<a id="03-skill-inventory"></a>
+<br />
 
-## 03 // Skill Inventory
+<a id="profile"></a>
 
-Every technology from the original profile stack is organized into monochrome RPG inventory slots.
+## About Me
 
-| Slot | Category | Equipped Items |
-| :---: | :--- | :--- |
-| <img src="./assets/skills/programming-weapons.svg" width="56" height="56" alt="Programming Weapons pixel icon" /> | **Programming Weapons** | `Python` `Java` `Go` `JavaScript` `C#` `PHP` `C` `HTML` `CSS` |
-| <img src="./assets/skills/web-equipment.svg" width="56" height="56" alt="Web Development Equipment pixel icon" /> | **Web Development Equipment** | `HTML` `CSS` `JavaScript` `Next.js` `Laravel` `Node.js` |
-| <img src="./assets/skills/database-storage.svg" width="56" height="56" alt="Database Storage pixel icon" /> | **Database Storage** | `MySQL` `MongoDB` |
-| <img src="./assets/skills/data-science-lab.svg" width="56" height="56" alt="Data Science Laboratory pixel icon" /> | **Data Science Laboratory** | `Anaconda` `Pandas` `NumPy` `SciPy` `Matplotlib` `Scikit-learn` |
-| <img src="./assets/skills/design-tools.svg" width="56" height="56" alt="Design Tools pixel icon" /> | **Design Tools** | `Canva` `Figma` |
-| <img src="./assets/skills/deployment-equipment.svg" width="56" height="56" alt="Deployment Equipment pixel icon" /> | **Deployment &amp; Dev Tools** | `Vercel` `Netlify` `Git` `GitHub` `VS Code` `NetBeans` |
-| <img src="./assets/skills/hardware-networking.svg" width="56" height="56" alt="Hardware and Networking pixel icon" /> | **Hardware &amp; Networking** | `Arduino` `Cisco` |
-| <img src="./assets/skills/gaming-platforms.svg" width="56" height="56" alt="Gaming Platforms pixel icon" /> | **Gaming Platforms** | `Riot Games` `Steam` `Xbox` |
+I'm **Muhammad Ihsan Hanafi** (*NoxSans*), an Informatics student with an interest in software development, web technologies, databases, and cybersecurity. I enjoy turning ideas into practical projects while continuously improving my technical skills.
 
 <p align="center">
-  <img src="./assets/interface/divider.svg" width="720" height="24" alt="Pixel art horizontal divider" />
+  <img src="./assets/interface/profile-card.svg" width="840" height="186" alt="NoxSans RPG player dossier and active learning missions: Golang, Web Development, DBMS, and Backend Development" />
 </p>
 
-<!-- 04 // CURRENT MISSIONS -->
-<a id="04-current-missions"></a>
+<br />
 
-## 04 // Current Missions
+<a id="skills"></a>
 
-| Mission ID | Active Track | Objective | Status |
-| :--- | :--- | :--- | :--- |
-| `MISSION 01` | **Golang** | Practice backend services, tooling, and core language idioms | Active |
-| `MISSION 02` | **Web Development** | Build structured web applications across frontend and backend stacks | Active |
-| `MISSION 03` | **DBMS** | Deepen relational modeling, indexing, and SQL/NoSQL data management | Active |
-| `MISSION 04` | **Backend Development** | Strengthen API design, server architecture, and security fundamentals | Active |
+## Tech Loadout
+
+<p>
+  <img src="./assets/skills/programming-weapons.svg" width="22" height="22" align="absmiddle" alt="" /> &nbsp;<strong>Languages</strong> &nbsp;&nbsp;<code>Python</code> <code>Java</code> <code>Go</code> <code>JavaScript</code> <code>C#</code> <code>PHP</code> <code>C</code> <code>HTML</code> <code>CSS</code><br />
+  <img src="./assets/skills/web-equipment.svg" width="22" height="22" align="absmiddle" alt="" /> &nbsp;<strong>Web &amp; Runtime</strong> &nbsp;&nbsp;<code>HTML</code> <code>CSS</code> <code>JavaScript</code> <code>Next.js</code> <code>Laravel</code> <code>Node.js</code><br />
+  <img src="./assets/skills/database-storage.svg" width="22" height="22" align="absmiddle" alt="" /> &nbsp;<strong>Databases</strong> &nbsp;&nbsp;<code>MySQL</code> <code>MongoDB</code><br />
+  <img src="./assets/skills/data-science-lab.svg" width="22" height="22" align="absmiddle" alt="" /> &nbsp;<strong>Data Science</strong> &nbsp;&nbsp;<code>Anaconda</code> <code>Pandas</code> <code>NumPy</code> <code>SciPy</code> <code>Matplotlib</code> <code>Scikit-learn</code><br />
+  <img src="./assets/skills/design-tools.svg" width="22" height="22" align="absmiddle" alt="" /> &nbsp;<strong>Design</strong> &nbsp;&nbsp;<code>Canva</code> <code>Figma</code><br />
+  <img src="./assets/skills/deployment-equipment.svg" width="22" height="22" align="absmiddle" alt="" /> &nbsp;<strong>Deploy &amp; Dev Tools</strong> &nbsp;&nbsp;<code>Vercel</code> <code>Netlify</code> <code>Git</code> <code>GitHub</code> <code>VS Code</code> <code>NetBeans</code><br />
+  <img src="./assets/skills/hardware-networking.svg" width="22" height="22" align="absmiddle" alt="" /> &nbsp;<strong>Hardware &amp; Network</strong> &nbsp;&nbsp;<code>Arduino</code> <code>Cisco</code><br />
+  <img src="./assets/skills/gaming-platforms.svg" width="22" height="22" align="absmiddle" alt="" /> &nbsp;<strong>Gaming Platforms</strong> &nbsp;&nbsp;<code>Riot Games</code> <code>Steam</code> <code>Xbox</code>
+</p>
 
 <p align="center">
-  <img src="./assets/interface/divider.svg" width="720" height="24" alt="Pixel art horizontal divider" />
+  <img src="./assets/interface/divider.svg" width="840" height="18" alt="" />
 </p>
 
-<!-- 05 // PROJECT QUEST BOARD -->
-<a id="05-project-quest-board"></a>
+<a id="quests"></a>
 
-## 05 // Project Quest Board
+## Featured Quests
 
-> Note: Individual repository URLs are linked directly when confirmed under `NoxSans24`. Browse all public repositories on [github.com/NoxSans24](https://github.com/NoxSans24?tab=repositories).
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <p align="center">
-        <img src="./assets/projects/library-management.svg" width="384" height="216" alt="Library Management System pixel quest card" />
-      </p>
-      <h4>QUEST 01: Library Management System</h4>
-      <p>Catalog, borrowing records, and member administration quest slot.</p>
-      <p><strong>Stack:</strong> <code>[Confirm stack before publish]</code><br />
-      <strong>Status:</strong> Pending repository link<br />
-      <strong>Repository:</strong> <a href="https://github.com/NoxSans24?tab=repositories">View NoxSans24 Repositories</a></p>
-    </td>
-    <td width="50%" valign="top">
-      <p align="center">
-        <img src="./assets/projects/pos-rumah-makan.svg" width="384" height="216" alt="POS Rumah Makan pixel quest card" />
-      </p>
-      <h4>QUEST 02: POS Rumah Makan</h4>
-      <p>Point-of-sale order entry, menu handling, and receipt workflow quest slot.</p>
-      <p><strong>Stack:</strong> <code>[Confirm stack before publish]</code><br />
-      <strong>Status:</strong> Pending repository link<br />
-      <strong>Repository:</strong> <a href="https://github.com/NoxSans24?tab=repositories">View NoxSans24 Repositories</a></p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <p align="center">
-        <img src="./assets/projects/healthymeal.svg" width="384" height="216" alt="HealthyMeal pixel quest card" />
-      </p>
-      <h4>QUEST 03: HealthyMeal</h4>
-      <p>Meal planning and nutrition tracking application quest slot.</p>
-      <p><strong>Stack:</strong> <code>HTML</code><br />
-      <strong>Status:</strong> Front-End<br />
-      <strong>Repository:</strong> <a href="https://github.com/NoxSans24/HealthyMeal">NoxSans24/HealthyMeal</a></p>
-    </td>
-    <td width="50%" valign="top">
-      <p align="center">
-        <img src="./assets/projects/data-science-projects.svg" width="384" height="216" alt="Data Science Projects pixel quest card" />
-      </p>
-      <h4>QUEST 04: Data Science Projects</h4>
-      <p>Exploratory analysis, plotting, and machine learning experiments using the Python data stack.</p>
-      <p><strong>Stack:</strong> <code>Python</code> <code>Pandas</code> <code>NumPy</code> <code>SciPy</code> <code>Matplotlib</code> <code>Scikit-learn</code><br />
-      <strong>Repository:</strong> <a href="https://github.com/NoxSans24/student-prediction-system">NoxSans24/student-prediction-system</a> | <a href="https://github.com/NoxSans24?tab=repositories">All Repositories</a></p>
-    </td>
-  </tr>
-</table>
-
-<details>
-  <summary><strong>Thematic RPG Role Badges (Not Verified Real-World Awards)</strong></summary>
+<p align="center">
+  <a href="https://github.com/NoxSans24/HealthyMeal"><img src="./assets/projects/healthymeal.svg" width="405" height="243" alt="HealthyMeal project quest card (HTML, Front-End)" /></a>
+  <a href="https://github.com/NoxSans24/student-prediction-system"><img src="./assets/projects/data-science-projects.svg" width="405" height="243" alt="Student Prediction System data science quest card (Python)" /></a>
   <br />
-  <table>
-    <tr>
-      <td align="center" width="25%">
-        <img src="./assets/achievements/project-builder.svg" width="84" height="84" alt="Project Builder thematic pixel medallion" /><br />
-        <strong>Project Builder</strong>
-      </td>
-      <td align="center" width="25%">
-        <img src="./assets/achievements/code-explorer.svg" width="84" height="84" alt="Code Explorer thematic pixel medallion" /><br />
-        <strong>Code Explorer</strong>
-      </td>
-      <td align="center" width="25%">
-        <img src="./assets/achievements/problem-solver.svg" width="84" height="84" alt="Problem Solver thematic pixel medallion" /><br />
-        <strong>Problem Solver</strong>
-      </td>
-      <td align="center" width="25%">
-        <img src="./assets/achievements/continuous-learner.svg" width="84" height="84" alt="Continuous Learner thematic pixel medallion" /><br />
-        <strong>Continuous Learner</strong>
-      </td>
-    </tr>
-  </table>
-</details>
-
-<p align="center">
-  <img src="./assets/interface/divider.svg" width="720" height="24" alt="Pixel art horizontal divider" />
-</p>
-
-<!-- 06 // PLAYER STATISTICS -->
-<a id="06-player-statistics"></a>
-
-## 06 // Player Statistics
-
-<p align="center">
-  <img src="https://github-readme-stats.shion.dev/api?username=NoxSans24&show_icons=true&bg_color=0B0B0D&title_color=F2F2F2&text_color=B8B8C0&icon_color=F2F2F2&border_color=29292E&hide_border=false&include_all_commits=false&count_private=false" width="440" height="175" alt="GitHub statistics card for NoxSans24" />
-  <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=NoxSans24&layout=compact&bg_color=0B0B0D&title_color=F2F2F2&text_color=B8B8C0&border_color=29292E&hide_border=false&include_all_commits=false&count_private=false" width="330" height="175" alt="Most used programming languages for NoxSans24" />
+  <a href="https://github.com/NoxSans24?tab=repositories"><img src="./assets/projects/library-management.svg" width="405" height="243" alt="Library Management System quest card" /></a>
+  <a href="https://github.com/NoxSans24?tab=repositories"><img src="./assets/projects/pos-rumah-makan.svg" width="405" height="243" alt="POS Rumah Makan quest card" /></a>
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=NoxSans24&background=0B0B0D&border=29292E&stroke=29292E&ring=F2F2F2&fire=F2F2F2&currStreakNum=F2F2F2&sideNums=F2F2F2&currStreakLabel=B8B8C0&sideLabels=B8B8C0&dates=B8B8C0" width="495" height="175" alt="GitHub contribution streak statistics for NoxSans24" />
+  <sub>Select any quest card to open its repository on <a href="https://github.com/NoxSans24?tab=repositories">github.com/NoxSans24</a>.</sub>
 </p>
 
 <p align="center">
-  <sub>If external stat widgets are temporarily unavailable, check live activity directly at <a href="https://github.com/NoxSans24">github.com/NoxSans24</a>.</sub>
+  <img src="./assets/interface/divider.svg" width="840" height="18" alt="" />
+</p>
+
+<a id="stats"></a>
+
+## System Stats
+
+<p align="center">
+  <img src="https://github-readme-stats.shion.dev/api?username=NoxSans24&show_icons=true&bg_color=0B0B0F&title_color=38BDF8&text_color=C8D0E0&icon_color=38BDF8&border_color=23283A&hide_border=false&include_all_commits=false&count_private=false" width="430" height="170" alt="GitHub statistics card for NoxSans24" />
+  &nbsp;
+  <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=NoxSans24&layout=compact&bg_color=0B0B0F&title_color=38BDF8&text_color=C8D0E0&border_color=23283A&hide_border=false&include_all_commits=false&count_private=false" width="320" height="170" alt="Most used programming languages for NoxSans24" />
+  <br />
+  <img src="https://streak-stats.demolab.com/?user=NoxSans24&background=0B0B0F&border=23283A&stroke=23283A&ring=38BDF8&fire=F5B971&currStreakNum=F5F7FA&sideNums=F5F7FA&currStreakLabel=38BDF8&sideLabels=C8D0E0&dates=C8D0E0" width="490" height="170" alt="GitHub contribution streak statistics for NoxSans24" />
 </p>
 
 <p align="center">
-  <img src="./assets/interface/divider.svg" width="720" height="24" alt="Pixel art horizontal divider" />
+  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Random developer quote dialogue" />
+  <br />
+  <sub>Fallback log: keep building, keep debugging, keep learning. View live activity on <a href="https://github.com/NoxSans24">github.com/NoxSans24</a>.</sub>
 </p>
 
-<!-- 07 // NPC DIALOGUE -->
-<a id="07-npc-dialogue"></a>
+<br />
 
-## 07 // NPC Dialogue
-
-<table>
-  <tr>
-    <td width="112" align="center" valign="middle">
-      <img src="./assets/character/noxsans-avatar.svg" width="96" height="96" alt="NoxSans static pixel avatar in dialogue panel" />
-    </td>
-    <td valign="middle">
-      <p><strong>NOXSANS.EXE // RANDOM TRANSMISSION</strong></p>
-      <p>
-        <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=dark" alt="Random developer quote dialogue card" />
-      </p>
-      <p><sub>Fallback log: keep building, keep debugging, keep learning.</sub></p>
-    </td>
-  </tr>
-</table>
+<a id="arcade"></a>
 
 <p align="center">
-  <img src="./assets/interface/divider.svg" width="720" height="24" alt="Pixel art horizontal divider" />
+  <img src="./assets/interface/arcade-cabinet.svg" width="840" height="54" alt="Pixel Arcade live contribution runs header" />
 </p>
-
-<!-- 08 // PIXEL ARCADE -->
-<a id="08-pixel-arcade"></a>
-
-## 08 // Pixel Arcade
-
-<p align="center">
-  <img src="./assets/interface/arcade-cabinet.svg" width="720" height="72" alt="Pixel Arcade contribution log header" />
-</p>
-
-### Pacman / Bomberman Contribution Graph
 
 <p align="center">
   <picture>
@@ -268,54 +106,57 @@ Every technology from the original profile stack is organized into monochrome RP
   </picture>
 </p>
 
-### Snake Contribution Animation
-
 <p align="center">
   <img src="https://raw.githubusercontent.com/NoxSans24/NoxSans24/snake-output/snake.svg" alt="Snake contribution grid animation for NoxSans24" />
 </p>
 
 <details>
-  <summary><strong>Fallback Contribution Activity Graph</strong></summary>
+  <summary><strong>Extras: Character Sprite Sheets, Thematic Badges &amp; Activity Graph</strong></summary>
   <br />
   <p align="center">
-    <img src="https://github-readme-activity-graph.vercel.app/graph?username=NoxSans24&bg_color=0B0B0D&color=B8B8C0&line=F2F2F2&point=F2F2F2&area=true&area_color=29292E&border_color=29292E&hide_border=false" width="700" alt="GitHub contribution activity graph for NoxSans24" />
+    <img src="./assets/achievements/project-builder.svg" width="82" height="82" alt="Project Builder thematic RPG badge" />
+    &nbsp;&nbsp;
+    <img src="./assets/achievements/code-explorer.svg" width="82" height="82" alt="Code Explorer thematic RPG badge" />
+    &nbsp;&nbsp;
+    <img src="./assets/achievements/problem-solver.svg" width="82" height="82" alt="Problem Solver thematic RPG badge" />
+    &nbsp;&nbsp;
+    <img src="./assets/achievements/continuous-learner.svg" width="82" height="82" alt="Continuous Learner thematic RPG badge" />
   </p>
   <p align="center">
-    <sub>Setup workflows for the Pacman and Snake <code>output</code> branch are documented in <a href="./docs/SETUP.md">docs/SETUP.md</a>.</sub>
+    <sub>Thematic RPG role labels (not verified real-world awards).</sub>
+  </p>
+  <p align="center">
+    <img src="./assets/character/noxsans-poses.svg" width="636" height="414" alt="NoxSans 4x2 character pose sprite sheet" />
+  </p>
+  <p align="center">
+    <img src="./assets/character/noxsans-expressions.svg" width="480" height="597" alt="NoxSans 3x3 character expression sprite sheet" />
+  </p>
+  <p align="center">
+    <img src="https://github-readme-activity-graph.vercel.app/graph?username=NoxSans24&bg_color=0B0B0F&color=C8D0E0&line=38BDF8&point=F5F7FA&area=true&area_color=123850&border_color=23283A&hide_border=false" width="760" alt="GitHub contribution activity graph for NoxSans24" />
+  </p>
+  <p align="center">
+    <sub>All pixel-art assets are generated by <code>generator/generate_pixel_art.py</code> and editable offline via <code>pixel_character_generator.html</code>.</sub>
   </p>
 </details>
 
 <p align="center">
-  <img src="./assets/interface/divider.svg" width="720" height="24" alt="Pixel art horizontal divider" />
+  <img src="./assets/interface/divider.svg" width="840" height="18" alt="" />
 </p>
 
-<!-- 09 // COMMUNICATION TERMINAL -->
-<a id="09-communication-terminal"></a>
+<a id="connect"></a>
 
-## 09 // Communication Terminal
-
-| Channel | Handle / Address | Direct Link |
-| :--- | :--- | :--- |
-| **GitHub** | `NoxSans24` | [github.com/NoxSans24](https://github.com/NoxSans24) |
-| **LinkedIn** | `M Ihsan Hanafi` | [linkedin.com/in/M Ihsan Hanafi](https://linkedin.com/in/M%20Ihsan%20Hanafi) |
-| **Discord** | `Invite Server` | [discord.gg/9bAd2vqsN](https://discord.gg/9bAd2vqsN) |
-| **Instagram** | `@sans_ihsan24` | [instagram.com/sans_ihsan24](https://instagram.com/sans_ihsan24) |
-| **TikTok** | `@Sans` | [tiktok.com/@Sans](https://tiktok.com/@Sans) |
-| **Email** | `ihcsan2hanafi@gmail.com` | [mailto:ihcsan2hanafi@gmail.com](mailto:ihcsan2hanafi@gmail.com) |
+## Connect
 
 <p align="center">
-  <img src="./assets/interface/divider.svg" width="720" height="24" alt="Pixel art horizontal divider" />
-</p>
-
-<!-- 10 // GAME FOOTER -->
-<a id="10-game-footer"></a>
-
-<p align="center">
-  <img src="./assets/interface/footer-transmission.svg" width="720" height="120" alt="NOXSANS.EXE End of Transmission pixel art footer" />
+  <a href="https://github.com/NoxSans24"><img src="./assets/interface/btn-github.svg" width="162" height="33" alt="GitHub NoxSans24" /></a>
+  <a href="https://linkedin.com/in/M%20Ihsan%20Hanafi"><img src="./assets/interface/btn-linkedin.svg" width="162" height="33" alt="LinkedIn M Ihsan Hanafi" /></a>
+  <a href="https://discord.gg/9bAd2vqsN"><img src="./assets/interface/btn-discord.svg" width="162" height="33" alt="Discord Invite" /></a>
+  <br />
+  <a href="https://instagram.com/sans_ihsan24"><img src="./assets/interface/btn-instagram.svg" width="162" height="33" alt="Instagram sans_ihsan24" /></a>
+  <a href="https://tiktok.com/@Sans"><img src="./assets/interface/btn-tiktok.svg" width="162" height="33" alt="TikTok @Sans" /></a>
+  <a href="mailto:ihcsan2hanafi@gmail.com"><img src="./assets/interface/btn-email.svg" width="162" height="33" alt="Email ihcsan2hanafi@gmail.com" /></a>
 </p>
 
 <p align="center">
-  <strong>NOXSANS.EXE</strong><br />
-  END OF TRANSMISSION<br />
-  <em>Engineering Intelligence, Building Possibilities.</em>
+  <img src="./assets/interface/footer-transmission.svg" width="840" height="96" alt="NOXSANS.EXE End of Transmission: Engineering Intelligence, Building Possibilities." />
 </p>

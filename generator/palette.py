@@ -1,28 +1,48 @@
-"""Monochrome 16-bit palette and color math utilities for NOXSANS.EXE."""
+"""Midnight Slate + Sky Cyan 16-bit palette and color math utilities for NOXSANS.EXE."""
 
 from __future__ import annotations
 
-# Core 6-color monochrome palette (from design direction)
-OBSIDIAN = "#0B0B0D"
-CHARCOAL = "#17171A"
-GRAPHITE = "#29292E"
-MID_GRAY = "#66666F"
-SILVER = "#B8B8C0"
-WHITE = "#F2F2F2"
+# Core Midnight Cyan UI & surface ramp (WCAG AAA verified for text)
+OBSIDIAN = "#0B0B0F"
+NIGHT_DEEP = "#0F1320"
+CHARCOAL = "#141722"
+NIGHT_MID = "#1B2133"
+GRAPHITE = "#23283A"
+STEEL_MID = "#343D56"
+BORDER_HI = "#5A6482"
+SILVER = "#C8D0E0"
+WHITE = "#F5F7FA"
 
-# Neutral grayscale ramp for 16-bit shading, outlines, and dithering
-INK_DEEP = "#111114"
-SLATE_DARK = "#1F1F24"
-STEEL_DARK = "#3A3A42"
-ASH_MID = "#4F4F58"
-PEWTER = "#8C8C96"
-FROST = "#D8D8E0"
+# Primary deliberate accent (Sky Cyan, matches NoxSans brand)
+CYAN = "#38BDF8"
+CYAN_LIGHT = "#7DD3FC"
+CYAN_DIM = "#1D6F96"
+CYAN_DEEP = "#123850"
 
-# Soft dark outline default matching JS generator tone
-OUTLINE_SOFT = "#232024"
-OUTLINE_BLACK = "#111114"
+# Scene-only warm lighting & foliage accents (used strictly inside 16-bit artwork)
+AMBER = "#F5B971"
+AMBER_MID = "#C4843F"
+AMBER_DEEP = "#5E3B1B"
+LEAF = "#5EEAD4"
+LEAF_DARK = "#1E5E58"
 
-CORE_PALETTE = (OBSIDIAN, CHARCOAL, GRAPHITE, MID_GRAY, SILVER, WHITE)
+# Backward-compatible neutral aliases used by sprite shading ramps
+MID_GRAY = BORDER_HI
+INK_DEEP = "#0E111A"
+SLATE_DARK = "#181D2B"
+STEEL_DARK = "#2B3247"
+ASH_MID = "#444D68"
+PEWTER = "#8C96B0"
+FROST = "#E4EAF4"
+
+OUTLINE_SOFT = "#1C2130"
+OUTLINE_BLACK = "#0B0B0F"
+
+# Skin / hair tones tuned to look crisp under cool midnight monitor light
+SKIN_BASE = "#E8C3A4"
+HAIR_DARK = "#151824"
+
+CORE_PALETTE = (OBSIDIAN, CHARCOAL, GRAPHITE, BORDER_HI, SILVER, WHITE, CYAN)
 
 
 def hex_to_rgb(hex_color: str) -> tuple[int, int, int]:

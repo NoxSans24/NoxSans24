@@ -82,7 +82,7 @@ PIXEL_FONT_3X5: dict[str, tuple[str, ...]] = {
     "K": ("101", "101", "110", "101", "101"),
     "L": ("100", "100", "100", "100", "111"),
     "M": ("101", "111", "111", "101", "101"),
-    "N": ("101", "111", "111", "111", "101"),
+    "N": ("110", "101", "101", "101", "101"),
     "O": ("010", "101", "101", "101", "010"),
     "P": ("110", "101", "110", "100", "100"),
     "Q": ("010", "101", "101", "111", "011"),
@@ -119,6 +119,7 @@ PIXEL_FONT_3X5: dict[str, tuple[str, ...]] = {
     "<": ("001", "010", "100", "010", "001"),
     ">": ("100", "010", "001", "010", "100"),
     ",": ("000", "000", "000", "010", "100"),
+    "&": ("010", "101", "010", "101", "011"),
 }
 
 
@@ -381,6 +382,94 @@ class PixelCanvas:
         for cx, cy in corners:
             self.px(cx, cy, corner)
 
+    def draw_panel(
+        self,
+        x: int,
+        y: int,
+        w: int,
+        h: int,
+        bg: str,
+        border: str,
+        accent_corner: str | None = None,
+        top_strip: str | None = None,
+    ) -> None:
+        """Draw a sleek modern 16-bit card panel with thin 1px bevel and corner ticks."""
+        # Rounded 1px clipped corners
+        self.rect(x + 1, y, w - 2, h, border)
+        self.rect(x, y + 1, w, h - 2, border)
+        self.rect(x + 1, y + 1, w - 2, h - 2, bg)
+        if top_strip:
+            self.rect(x + 2, y + 1, w - 4, 1, top_strip)
+        if accent_corner:
+            # Crisp 3px L-bracket ticks inside each corner
+            self.rect(x + 1, y + 1, 3, 1, accent_corner)
+            self.rect(x + 1, y + 1, 1, 3, accent_corner)
+            self.rect(x + w - 4, y + 1, 3, 1, accent_corner)
+            self.rect(x + w - 2, y + 1, 1, 3, accent_corner)
+            self.rect(x + 1, y + h - 2, 3, 1, accent_corner)
+            self.rect(x + 1, y + h - 4, 1, 3, accent_corner)
+            self.rect(x + w - 4, y + h - 2, 3, 1, accent_corner)
+            self.rect(x + w - 2, y + h - 4, 1, 3, accent_corner)
+
+    def bayer_gradient_rect(
+        self,
+        x: int,
+        y: int,
+        w: int,
+        h: int,
+        colors: Sequence[str],
+    ) -> None:
+        """Fill rectangle with crisp horizontal 16-bit bands and narrow Bayer dither seams."""
+        if not colors:
+            return
+        if len(colors) == 1 or h <= len(colors):
+            self.rect(x, y, w, h, colors[0])
+            return
+        # Clean solid bands with 2-row checkerboard dither transitions keep SVGs tiny & authentic
+        n = len(colors)
+        band_h = max(2, h // n)
+        for i, col in enumerate(colors):
+            by = int(y) + i * band_h
+            bh = (int(y) + int(h) - by) if i == n - 1 else band_h
+            if bh <= 0:
+                continue
+            self.rect(x, by, w, bh, col)
+            if i < n - 1 and bh >= 3:
+                next_col = colors[i + 1]
+                seam_y = by + bh - 2
+                for dx in range(int(w)):
+                    if dx % 2 == 0:
+                        self.px(int(x) + dx, seam_y, next_col)
+                    if dx % 2 == 1:
+                        self.px(int(x) + dx, seam_y + 1, col)
+
+    def glow_oval(
+        self,
+        cx: float,
+        cy: float,
+        rx: float,
+        ry: float,
+        color: str,
+        density: float = 0.35,
+    ) -> None:
+        """Draw a subtle ordered-dither light pool (16-bit screen/lamp glow)."""
+        bayer4 = (
+            (0, 8, 2, 10),
+            (12, 4, 14, 6),
+            (3, 11, 1, 9),
+            (15, 7, 13, 5),
+        )
+        for py in range(int(cy - ry), int(cy + ry) + 1):
+            for px in range(int(cx - rx), int(cx + rx) + 1):
+                nx = (px - cx) / max(0.01, rx)
+                ny = (py - cy) / max(0.01, ry)
+                d2 = nx * nx + ny * ny
+                if d2 <= 1.0:
+                    falloff = (1.0 - d2) * density
+                    threshold = (bayer4[py & 3][px & 3] + 0.5) / 16.0
+                    if falloff > threshold:
+                        self.px(px, py, color)
+
     def rle_rects(self, indent: str = "  ") -> list[str]:
         """Serialize pixel grid into compact 2D-merged SVG rects grouped by fill color."""
         w, h = self.width, self.height
@@ -532,7 +621,24 @@ def save_animated_svg(
     lines.extend(css_lines)
     lines.append("  </style>")
 
-    for idx, frame in enumerate(frames):
+    # Emit shared static pixels once as base layer; emit only delta pixels per animated frame
+    base = PixelCanvas(width, height)
+    diff_frames: list[PixelCanvas] = [PixelCanvas(width, height) for _ in frames]
+    for y in range(height):
+        for x in range(width):
+            vals = [f.grid[y][x] for f in frames]
+            first = vals[0]
+            if all(v == first for v in vals):
+                base.grid[y][x] = first
+            else:
+                for i, v in enumerate(vals):
+                    diff_frames[i].grid[y][x] = v
+
+    lines.append('  <g class="static-base">')
+    lines.extend(base.rle_rects(indent="    "))
+    lines.append("  </g>")
+
+    for idx, frame in enumerate(diff_frames):
         lines.append(f'  <g class="frame f{idx}">')
         lines.extend(frame.rle_rects(indent="    "))
         lines.append("  </g>")

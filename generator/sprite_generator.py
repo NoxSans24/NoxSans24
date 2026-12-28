@@ -1,4 +1,4 @@
-"""Python port of the 48x48 pixel character renderer from pixel_character_generator.html."""
+"""Python port of the 48x48 pixel character renderer styled in Midnight Cyan 16-bit."""
 
 from __future__ import annotations
 
@@ -7,16 +7,22 @@ from pathlib import Path
 from typing import Any
 
 from .palette import (
-    ASH_MID,
+    BORDER_HI,
     CHARCOAL,
-    FROST,
+    CYAN,
+    CYAN_DIM,
+    CYAN_LIGHT,
     GRAPHITE,
+    HAIR_DARK,
     INK_DEEP,
-    MID_GRAY,
+    NIGHT_DEEP,
+    NIGHT_MID,
     OBSIDIAN,
     PEWTER,
     SILVER,
+    SKIN_BASE,
     STEEL_DARK,
+    STEEL_MID,
     WHITE,
     derive_shades,
     get_outline_color,
@@ -50,24 +56,24 @@ EXPRESSIONS: list[tuple[str, str]] = [
 ]
 
 NOXSANS_DEFAULT_CFG: dict[str, Any] = {
-    "pose": "seated",
+    "pose": "laptop",
     "expression": "calm",
     "hairStyle": "parted",
     "glassesStyle": "octagonal",
-    "outfitStyle": "shirt-rolled",
+    "outfitStyle": "hoodie",
     "undershirt": True,
     "watch": True,
     "stool": True,
-    "monochromeMode": True,
+    "monochromeMode": False,
     "colors": {
-        "skin": FROST,
-        "hair": CHARCOAL,
-        "shirt": SILVER,
+        "skin": SKIN_BASE,
+        "hair": HAIR_DARK,
+        "shirt": STEEL_MID,
         "pants": GRAPHITE,
-        "glasses": WHITE,
+        "glasses": CYAN_LIGHT,
     },
     "bgMode": "solid",
-    "bgColor": OBSIDIAN,
+    "bgColor": CHARCOAL,
     "outline": "black",
     "flip": False,
     "showEffects": True,
@@ -94,7 +100,7 @@ def render_character_sprite(
 
     active_pose = pose or c["pose"]
     active_expr = expression or c["expression"]
-    mono = bool(c.get("monochromeMode", True))
+    mono = bool(c.get("monochromeMode", False))
 
     skin = derive_shades(c["colors"]["skin"])
     hair = derive_shades(c["colors"]["hair"])
@@ -110,11 +116,11 @@ def render_character_sprite(
         white_shirt = WHITE
         sock_dark = GRAPHITE
         shoe_dark = INK_DEEP
-        button_color = MID_GRAY
+        button_color = BORDER_HI
         laptop_body = STEEL_DARK
-        laptop_screen = CHARCOAL
+        laptop_screen = NIGHT_DEEP
         laptop_logo = WHITE
-        laptop_base = MID_GRAY
+        laptop_base = BORDER_HI
         blush_color = SILVER
         mouth_dark = GRAPHITE
         mouth_teeth = WHITE
@@ -123,25 +129,25 @@ def render_character_sprite(
         fx_secondary = SILVER
         shadow_color = GRAPHITE
     else:
-        watch_color = "#202328"
-        watch_hi = "#4B5563"
-        stool_top = "#4E392C"
-        stool_leg = "#38281E"
-        white_shirt = "#F4F4F5"
-        sock_dark = "#27272A"
-        shoe_dark = "#18181B"
-        button_color = "#5B7A96"
-        laptop_body = "#374151"
-        laptop_screen = "#1F2937"
-        laptop_logo = "#60A5FA"
-        laptop_base = "#4B5563"
-        blush_color = "#E5989B"
-        mouth_dark = "#7F1D1D"
-        mouth_teeth = "#FFFFFF"
-        eye_ink = "#18181B"
-        fx_primary = "#5B8DB8"
-        fx_secondary = "#71717A"
-        shadow_color = "#D4D1C7"
+        watch_color = INK_DEEP
+        watch_hi = CYAN
+        stool_top = "#3E322B"
+        stool_leg = "#261E19"
+        white_shirt = WHITE
+        sock_dark = GRAPHITE
+        shoe_dark = OBSIDIAN
+        button_color = CYAN_DIM
+        laptop_body = STEEL_MID
+        laptop_screen = NIGHT_DEEP
+        laptop_logo = CYAN
+        laptop_base = BORDER_HI
+        blush_color = "#D98D91"
+        mouth_dark = "#5B2129"
+        mouth_teeth = WHITE
+        eye_ink = OBSIDIAN
+        fx_primary = CYAN
+        fx_secondary = SILVER
+        shadow_color = OBSIDIAN
 
     brow_color = shift_color(c["colors"]["hair"], -8)
 
@@ -151,7 +157,6 @@ def render_character_sprite(
         bg=c["bgColor"] if (show_bg and c["bgMode"] == "solid") else None,
     )
 
-    # Ground shadow and optional stool (kept outside character outline pass)
     bg_sprite = PixelCanvas(GRID, GRID)
     if active_pose == "seated":
         bg_sprite.oval(24, 44, 12, 2, shadow_color)
@@ -169,7 +174,6 @@ def render_character_sprite(
     ty = 21 + bob_y
     lean = 1 if active_pose == "walking" else 0
 
-    # Back hair & ears
     if c["hairStyle"] != "buzz":
         buf.rect(16, hy + 2, 16, 12, hair["deep"])
         buf.rect(15, hy + 5, 2, 7, hair["deep"])
@@ -180,7 +184,6 @@ def render_character_sprite(
     buf.rect(31, hy + 8, 2, 4, skin["shadow"])
     buf.px(31, hy + 9, skin["base"])
 
-    # Legs & trousers
     if active_pose == "seated":
         buf.rect(16, 33 + bob_y, 16, 6, pants["base"])
         buf.rect(16, 37 + bob_y, 15, 2, pants["shadow"])
@@ -208,7 +211,6 @@ def render_character_sprite(
         buf.px(18, 42, sock_dark)
         buf.px(26, 42, sock_dark)
 
-    # Torso & shirt details
     tx = 16 + lean
     buf.rect(tx, ty, 16, 13, shirt["base"])
     buf.rect(tx, ty, 1, 13, shirt["light"])
@@ -234,8 +236,8 @@ def render_character_sprite(
     elif c["outfitStyle"] == "hoodie":
         buf.rect(tx + 3, ty - 1, 10, 3, shirt["shadow"])
         buf.rect(tx + 5, ty, 6, 2, shirt["deep"])
-        buf.rect(tx + 5, ty + 2, 1, 5, white_shirt)
-        buf.rect(tx + 10, ty + 2, 1, 5, white_shirt)
+        buf.rect(tx + 5, ty + 2, 1, 5, CYAN_LIGHT if not mono else white_shirt)
+        buf.rect(tx + 10, ty + 2, 1, 5, CYAN_LIGHT if not mono else white_shirt)
         buf.rect(tx + 3, ty + 8, 10, 4, shirt["shadow"])
         buf.rect(tx + 4, ty + 9, 8, 2, shirt["base"])
     else:
@@ -243,7 +245,6 @@ def render_character_sprite(
         if c["undershirt"]:
             buf.rect(tx + 6, ty, 4, 1, white_shirt)
 
-    # Neck & head
     buf.rect(21 + lean, hy + 12, 6, 4, skin["shadow"])
     buf.rect(22 + lean, hy + 13, 4, 2, skin["base"])
     buf.rect(17, hy + 3, 14, 11, skin["base"])
@@ -253,7 +254,6 @@ def render_character_sprite(
     buf.rect(29, hy + 11, 2, 3, skin["shadow"])
     buf.rect(20, hy + 14, 8, 1, skin["shadow"])
 
-    # Arms, hands, and watch
     sleeve_len = 5 if c["outfitStyle"] in ("shirt-rolled", "tshirt") else 9
     if active_pose == "seated":
         buf.rect(12, ty + 1, 4, sleeve_len, shirt["base"])
@@ -332,7 +332,6 @@ def render_character_sprite(
         if c["watch"]:
             buf.rect(32, ty + 9, 3, 2, watch_color)
 
-    # Expression layer
     ey = hy + 9
     buf.px(23, hy + 11, skin["shadow"])
     buf.px(24, hy + 11, skin["light"])
@@ -418,10 +417,9 @@ def render_character_sprite(
         buf.rect(22, mouth_y, 3, 1, skin["deep"])
         buf.px(25, mouth_y - 1, skin["deep"])
 
-    # Glasses
     if c["glassesStyle"] != "none":
         g_col = glasses["base"]
-        g_hi = glasses["light"]
+        g_hi = WHITE if not mono else glasses["light"]
         if c["glassesStyle"] in ("octagonal", "round"):
             buf.rect(19, ey - 2, 4, 1, g_col)
             buf.rect(19, ey + 2, 4, 1, g_col)
@@ -446,7 +444,6 @@ def render_character_sprite(
             buf.rect(24, ey - 2, 1, 5, g_col)
             buf.rect(29, ey - 2, 1, 5, g_col)
 
-    # Front hair & bangs
     if c["hairStyle"] == "parted":
         buf.rect(16, hy, 16, 4, hair["base"])
         buf.rect(18, hy - 1, 12, 2, hair["base"])
@@ -479,10 +476,9 @@ def render_character_sprite(
         buf.rect(17, hy + 2, 14, 3, hair["shadow"])
         buf.rect(18, hy + 1, 12, 1, hair["shadow"])
 
-    # Soft dark outline pass on monochrome canvas uses graphite/mid-gray contrast on obsidian
     outlined = buf
     if c["outline"] != "none":
-        outline_col = MID_GRAY if (mono and show_bg and c["bgColor"] == OBSIDIAN) else get_outline_color(c["outline"])
+        outline_col = BORDER_HI if (mono and show_bg and c["bgColor"] == OBSIDIAN) else get_outline_color(c["outline"])
         outlined = buf.apply_outline(outline_col)
 
     layer = PixelCanvas(GRID, GRID)
@@ -493,7 +489,6 @@ def render_character_sprite(
 
     final_canvas.blit(layer, 0, 0)
 
-    # Expression / pose pixel effects (kept unflipped for readable glyphs)
     if c["showEffects"]:
         if active_pose == "waving":
             final_canvas.rect(41 if c["flip"] else 4, hy + 8, 1, 3, fx_primary)
@@ -519,51 +514,48 @@ def render_character_sprite(
     return final_canvas
 
 
-def generate_avatar_svg(out_path: str | Path, scale: int = 4) -> Path:
-    """Generate static 48x48 RPG-framed NoxSans avatar SVG."""
-    canvas = PixelCanvas(56, 56, bg=OBSIDIAN)
-    canvas.draw_hud_frame(0, 0, 56, 56, bg=CHARCOAL, border=MID_GRAY, corner=WHITE, inner=GRAPHITE)
+def draw_noxsans_portrait_to(
+    canvas: PixelCanvas,
+    ox: int,
+    oy: int,
+    *,
+    pose: str = "laptop",
+    expression: str = "calm",
+    bob_y: int = 0,
+    blink: bool = False,
+) -> None:
+    """Composite a transparent NoxSans character sprite into another PixelCanvas."""
     sprite = render_character_sprite(
         NOXSANS_DEFAULT_CFG,
-        pose="seated",
-        expression="calm",
+        pose=pose,
+        expression=expression,
+        bob_y=bob_y,
+        blink=blink,
         show_bg=False,
     )
-    canvas.blit(sprite, 4, 4)
+    canvas.blit(sprite, ox, oy)
+
+
+def generate_avatar_svg(out_path: str | Path, scale: int = 4) -> Path:
+    canvas = PixelCanvas(56, 56, bg=OBSIDIAN)
+    canvas.draw_panel(0, 0, 56, 56, bg=CHARCOAL, border=STEEL_MID, accent_corner=CYAN)
+    canvas.glow_oval(28, 30, 18, 16, NIGHT_MID, density=0.6)
+    draw_noxsans_portrait_to(canvas, 4, 4, pose="seated", expression="calm")
     return canvas.save_svg(
         out_path,
         scale=scale,
         title="NoxSans Pixel Character Avatar",
-        desc="Code-generated monochrome 16-bit pixel avatar of Muhammad Ihsan Hanafi (NoxSans).",
+        desc="Code-generated 16-bit Midnight Cyan pixel avatar of Muhammad Ihsan Hanafi (NoxSans).",
     )
 
 
 def generate_idle_svg(out_path: str | Path, scale: int = 4) -> Path:
-    """Generate animated breathing + blinking NoxSans idle sprite SVG."""
     frames: list[PixelCanvas] = []
-    sequence = [
-        (0, False),
-        (1, False),
-        (0, False),
-        (0, True),
-    ]
-    for bob_y, blink in sequence:
+    for bob_y, blink in ((0, False), (1, False), (0, False), (0, True)):
         canvas = PixelCanvas(56, 56, bg=OBSIDIAN)
-        canvas.draw_hud_frame(0, 0, 56, 56, bg=CHARCOAL, border=MID_GRAY, corner=WHITE, inner=GRAPHITE)
-        # Subtle corner RPG status pips
-        canvas.rect(4, 4, 3, 1, SILVER)
-        canvas.px(4, 5, SILVER)
-        canvas.rect(49, 4, 3, 1, SILVER)
-        canvas.px(51, 5, SILVER)
-        sprite = render_character_sprite(
-            NOXSANS_DEFAULT_CFG,
-            pose="laptop",
-            expression="calm",
-            bob_y=bob_y,
-            blink=blink,
-            show_bg=False,
-        )
-        canvas.blit(sprite, 4, 4)
+        canvas.draw_panel(0, 0, 56, 56, bg=CHARCOAL, border=STEEL_MID, accent_corner=CYAN)
+        canvas.glow_oval(28, 30, 18, 16, NIGHT_MID, density=0.65)
+        draw_noxsans_portrait_to(canvas, 4, 4, pose="laptop", expression="calm", bob_y=bob_y, blink=blink)
         frames.append(canvas)
 
     return save_animated_svg(
@@ -595,9 +587,7 @@ def _generate_sheet_svg(
     total_h = header_h + rows * (tile_h + label_h) + (rows + 1) * pad
 
     sheet = PixelCanvas(total_w, total_h, bg=OBSIDIAN)
-    sheet.draw_hud_frame(
-        0, 0, total_w, total_h, bg=OBSIDIAN, border=ASH_MID, corner=SILVER
-    )
+    sheet.draw_panel(0, 0, total_w, total_h, bg=NIGHT_DEEP, border=STEEL_MID, accent_corner=CYAN)
     sheet.draw_text(header_text, 6, 4, WHITE, scale=1, letter_spacing=1, compact=True)
     sheet.rect(4, 11, total_w - 8, 1, GRAPHITE)
 
@@ -607,22 +597,14 @@ def _generate_sheet_svg(
         x = pad + col * (tile_w + pad)
         y = header_h + pad + row * (tile_h + label_h + pad)
 
-        sheet.rect(x, y, tile_w, tile_h, CHARCOAL)
-        sheet.outline_rect(x, y, tile_w, tile_h, GRAPHITE)
-
+        sheet.draw_panel(x, y, tile_w, tile_h, bg=CHARCOAL, border=GRAPHITE)
         pose_val = item_id if mode == "pose" else "seated"
         expr_val = item_id if mode == "expression" else "calm"
-        sprite = render_character_sprite(
-            NOXSANS_DEFAULT_CFG,
-            pose=pose_val,
-            expression=expr_val,
-            show_bg=False,
-        )
-        sheet.blit(sprite, x, y)
+        draw_noxsans_portrait_to(sheet, x, y, pose=pose_val, expression=expr_val)
         sheet.draw_text_centered(
             label,
             y + tile_h + 2,
-            SILVER,
+            CYAN_LIGHT if idx == 0 else SILVER,
             scale=1,
             letter_spacing=1,
             compact=True,

@@ -35,12 +35,12 @@ Jalankan dari root folder proyek di PowerShell:
 python generator/generate_pixel_art.py
 ```
 
-Output yang dihasilkan (25 file SVG monokrom dengan `shape-rendering="crispEdges"` dan 2D-merged `<rect>`):
+Output yang dihasilkan (32 file SVG palet Midnight Cyan dengan `shape-rendering="crispEdges"` dan 2D-merged `<rect>`):
 - `assets/character/`: avatar statis, idle animated SVG, pose sprite sheet (4x2), expression sprite sheet (3x3).
 - `assets/skills/`: 8 ikon kategori inventory teknologi (32x32 grid, skala 2x).
-- `assets/projects/`: 4 thumbnail quest proyek (128x72 grid, skala 3x).
+- `assets/projects/`: 4 kartu quest proyek mandiri yang dapat diklik (160x96 grid, skala 3x).
 - `assets/achievements/`: 4 medali peran RPG tematik (48x48 grid, skala 2x).
-- `assets/interface/`: hero title, section divider, status HUD, arcade header, dan footer.
+- `assets/interface/`: `hero-scene.svg` (scene malam 16-bit animasi), `profile-card.svg` (dossier + active missions), `arcade-cabinet.svg`, `divider.svg`, `status-hud.svg`, `footer-transmission.svg`, serta 6 tombol sosial pixel (`btn-github.svg`, `btn-linkedin.svg`, `btn-discord.svg`, `btn-instagram.svg`, `btn-tiktok.svg`, `btn-email.svg`).
 
 Untuk mengubah warna dasar atau karakter default, edit `generator/palette.py` dan `NOXSANS_DEFAULT_CFG` di `generator/sprite_generator.py`, lalu jalankan ulang perintah di atas.
 
