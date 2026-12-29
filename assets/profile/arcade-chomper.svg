@@ -56,6 +56,7 @@
       @keyframes kpc28 { 0%, 36.92% { opacity: 1; } 37.82%, 95% { opacity: 0.14; } 99%, 100% { opacity: 1; } } .pc28 { animation: kpc28 14s linear infinite; }
       @keyframes kpc29 { 0%, 38.40% { opacity: 1; } 39.30%, 95% { opacity: 0.14; } 99%, 100% { opacity: 1; } } .pc29 { animation: kpc29 14s linear infinite; }
       @keyframes kpc30 { 0%, 12.46% { opacity: 1; } 13.36%, 95% { opacity: 0.14; } 99%, 100% { opacity: 1; } } .pc30 { animation: kpc30 14s linear infinite; }
+      @keyframes kpc31 { 0%, 37.14% { opacity: 1; } 38.04%, 95% { opacity: 0.14; } 99%, 100% { opacity: 1; } } .pc31 { animation: kpc31 14s linear infinite; }
       @media (prefers-reduced-motion: reduce) {
         .chomper-wrap, .ghost-wrap { display: none; }
         .pellet { animation: none !important; opacity: 1 !important; }
@@ -439,6 +440,7 @@
   <rect x="803.8" y="160.7" width="2.4" height="2.4" rx="1.2" fill="#1B253B"/>
   <rect x="818.8" y="70.7" width="2.4" height="2.4" rx="1.2" fill="#1B253B"/>
   <rect x="814.1" y="81.0" width="11.8" height="11.8" rx="4" fill="#172554" class="pellet pc30"/>
+  <rect x="814.1" y="96.0" width="11.8" height="11.8" rx="4" fill="#1D4ED8" class="pellet pc31"/>
 
   <!-- Translucent chasing ice-blue ghost -->
   <g class="ghost-wrap">
