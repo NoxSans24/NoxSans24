@@ -441,6 +441,7 @@
   <rect x="818.8" y="70.7" width="2.4" height="2.4" rx="1.2" fill="#1B253B"/>
   <rect x="814.1" y="81.0" width="11.8" height="11.8" rx="4" fill="#172554" class="pellet pc30"/>
   <rect x="814.1" y="96.0" width="11.8" height="11.8" rx="4" fill="#3B82F6" class="pellet pc31"/>
+  <rect x="818.8" y="115.7" width="2.4" height="2.4" rx="1.2" fill="#1B253B"/>
 
   <!-- Translucent chasing ice-blue ghost -->
   <g class="ghost-wrap">

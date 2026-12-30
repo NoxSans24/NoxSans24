@@ -478,6 +478,7 @@
   <rect x="814.1" y="66.0" width="11.8" height="11.8" rx="2.5" fill="#131B2E"/>
   <rect x="814.1" y="81.0" width="11.8" height="11.8" rx="2.5" fill="#172554" class="eaten ec30"/>
   <rect x="814.1" y="96.0" width="11.8" height="11.8" rx="2.5" fill="#3B82F6" class="eaten ec31"/>
+  <rect x="814.1" y="111.0" width="11.8" height="11.8" rx="2.5" fill="#131B2E"/>
 
   <!-- Animated 5-segment Sapphire Snake -->
   <circle cx="0" cy="0" r="5.8" fill="#F8FAFC" stroke="#60A5FA" stroke-width="1.4" class="snake-seg" style="animation-delay:0s"/>
